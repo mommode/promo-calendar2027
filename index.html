@@ -6,9 +6,9 @@
 <meta name="apple-mobile-web-app-title" content="Promo Calendar">
 <meta name="theme-color" content="#3E2A2A">
 <meta property="og:title" content="Mommode Promo Calendar 2027">
-<meta property="og:description" content="ปฏิทินโปรแม่ค้า รู้ก่อนทุกวันขาย พร้อม prompt ให้ AI ช่วยคิดโปร ฟรี by @mommode">
+<meta property="og:description" content="ปฏิทินโปรแม่ค้า รู้ก่อนทุกวันโปรโมชั่น พร้อม prompt ให้ AI ช่วยคิดโปร ฟรี by @mommode">
 <title>Mommode Promo Calendar 2027</title>
-<meta name="claude:search" content="Mommode Promo Calendar 2027: a minimalist promotion planner dashboard for Thai online sellers for 2027 by Mommode. Tabs for Today (greeting, seller tip of the day, to-do checklist, next sales day countdown, monthly payday window 25th to month end), Calendar (month grid with sales days, posting start days and payday shading), Year (every sales day with filters) and My shop (shop details used to fill AI prompts, contact). Each day opens ready-filled AI prompts to copy, a pick and done toggle, and a Google Calendar reminder; payday has a monthly repeating reminder. Light and dark mode, three colours only: burgundy, pastel blue and white.">
+<meta name="claude:search" content="Mommode Promo Calendar 2027: a minimalist promotion planner dashboard for Thai online sellers for 2027 by Mommode. Tabs for Today (greeting, seller tip of the day, progress dashboard of sales days prepared, to-do checklist with today and this-week views, next sales day countdown, monthly payday window 25th to month end), Calendar (month grid with sales days, posting start days and payday shading), Year (every sales day with filters) and My shop (shop details used to fill AI prompts, contact). Each day opens ready-filled AI prompts to copy, a pick and done toggle, and a Google Calendar reminder; payday has a monthly repeating reminder. Light and dark mode, three colours only: burgundy, pastel blue and white.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&family=Gluten:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -102,6 +102,28 @@ h1{font-weight:500;font-size:clamp(24px,4.6vw,34px);line-height:1.2;margin:0;let
 .payday .b1{background:var(--B);color:var(--W)}
 .payday .b2{border-color:color-mix(in srgb,var(--B) 30%,transparent)}
 
+/* progress dashboard + week toggle */
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;flex:none}
+.seg button{min-height:32px;padding:2px 12px;border-radius:999px;font-size:13px;color:var(--muted);font-weight:400}
+.seg button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.todo li.wkh{font-size:12.5px;color:var(--muted);font-weight:500;padding:14px 0 2px;border-bottom:0}
+.todo li.wkh:first-child{padding-top:0}
+.dash{margin-top:14px}
+.dgrid{display:grid;gap:16px}
+@media(min-width:820px){.dgrid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:start}}
+.dnum{display:flex;align-items:baseline;gap:8px}
+.dnum b{font-size:48px;line-height:1;font-weight:400}
+.dnum span{color:var(--muted);font-size:14px}
+.bar{height:10px;border-radius:999px;background:var(--surf2);overflow:hidden;margin:10px 0 8px}
+.bar i{display:block;height:100%;background:var(--fg);border-radius:999px;transition:width .3s}
+.dsub{font-size:12.5px;color:var(--muted);margin:0 0 6px}
+.dsub+.dl{margin-bottom:14px}
+.dl{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.dl button{font-size:13px;border-radius:999px;padding:4px 12px;border:1px solid var(--line);min-height:34px;text-align:left}
+.dl .ok{background:var(--S);color:var(--B);border-color:var(--S)}
+.dl .hot{border:1.5px solid var(--fg);font-weight:500}
+.dl .none{font-size:13px;color:var(--muted)}
+
 /* calendar */
 .calhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 .calhead h2{margin:0;font-size:20px;font-weight:500}
@@ -177,6 +199,7 @@ h1{font-weight:500;font-size:clamp(24px,4.6vw,34px);line-height:1.2;margin:0;let
 .steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px}
 .steps li::before{content:counter(s);font-family:Prompt,sans-serif;font-size:20px;line-height:1.3;font-weight:500}
 .steps b{display:block;font-weight:500}
+.steps .sub{display:block;margin-top:8px;font-size:13px;color:var(--muted);background:var(--surf);border-radius:8px;padding:8px 10px}
 </style>
 <script>try{const t=localStorage.getItem("mm27_theme");document.documentElement.dataset.theme=t?JSON.parse(t):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){document.documentElement.dataset.theme="light"}</script>
 </head>
@@ -188,7 +211,7 @@ h1{font-weight:500;font-size:clamp(24px,4.6vw,34px);line-height:1.2;margin:0;let
     <div>
       <p class="brand">Mommode</p>
       <h1>Promo Calendar 2027</h1>
-      <p class="lead">ปฏิทินโปรแม่ค้า รู้ก่อนทุกวันขาย พร้อม prompt ให้ AI ช่วยคิดโปร</p>
+      <p class="lead">ปฏิทินโปรแม่ค้า รู้ก่อนทุกวันโปรโมชั่น พร้อม prompt ให้ AI ช่วยคิดโปร</p>
     </div>
     <div class="tools">
       <button class="tool" id="theme" aria-label="สลับโหมดมืดหรือสว่าง"></button>
@@ -208,8 +231,9 @@ h1{font-weight:500;font-size:clamp(24px,4.6vw,34px);line-height:1.2;margin:0;let
 
 <section id="t-today" role="tabpanel">
   <div class="box greet" id="greet"></div>
+  <div class="box dash" id="dash"></div>
   <div class="cols">
-    <div class="box"><h2>สิ่งที่ต้องทำ <small id="todoN"></small></h2><ul class="todo" id="todo"></ul></div>
+    <div class="box"><h2><span>สิ่งที่ต้องทำ <small id="todoN"></small></span><span class="seg" role="group" aria-label="ช่วงเวลา"><button data-v="today" aria-pressed="true">วันนี้</button><button data-v="week" aria-pressed="false">สัปดาห์นี้</button></span></h2><ul class="todo" id="todo"></ul></div>
     <div class="box next" id="next"></div>
   </div>
   <div class="payday" id="payday"></div>
@@ -218,16 +242,17 @@ h1{font-weight:500;font-size:clamp(24px,4.6vw,34px);line-height:1.2;margin:0;let
 <section id="t-cal" role="tabpanel" hidden>
   <div class="calhead"><h2 id="calT"></h2><div class="nav"><button id="calP" aria-label="เดือนก่อน">‹</button><button id="calN" aria-label="เดือนถัดไป">›</button></div></div>
   <div class="cal" id="cal"></div>
-  <p class="legend"><span><i style="background:var(--fg)"></i>วันขาย</span><span><i style="border:1px dashed var(--muted)"></i>เริ่มโพสต์</span><span><i style="background:var(--surf2)"></i>เงินเดือนออก</span></p>
+  <p class="legend"><span><i style="background:var(--fg)"></i>วันโปรโมชั่น</span><span><i style="border:1px dashed var(--muted)"></i>เริ่มโพสต์</span><span><i style="background:var(--surf2)"></i>เงินเดือนออก</span></p>
   <div id="calList"></div>
 </section>
 
 <section id="t-year" role="tabpanel" hidden>
   <div class="filters" role="group" aria-label="แสดง">
     <button class="fb" data-f="all" aria-pressed="true">ทั้งหมด</button>
+    <button class="fb" data-f="pick" aria-pressed="false">☆ วันโปรของฉัน</button>
     <button class="fb" data-f="big" aria-pressed="false">วันโปรใหญ่</button>
     <button class="fb" data-f="pay" aria-pressed="false">เงินเดือนออก</button>
-    <button class="fb" data-f="pick" aria-pressed="false">วันที่ฉันจะทำโปร</button>
+    <button class="fb" data-f="done" aria-pressed="false">เตรียมเสร็จแล้ว</button>
   </div>
   <div id="days"></div>
 </section>
@@ -252,7 +277,7 @@ h1{font-weight:500;font-size:clamp(24px,4.6vw,34px);line-height:1.2;margin:0;let
     </div>
     <div class="box">
       <h2>การแจ้งเตือน</h2>
-      <p class="note">กด "ตั้งเตือน" ในแต่ละวันขาย จะเปิด Google Calendar พร้อมนัดวันเริ่มโพสต์ให้ กดบันทึกครั้งเดียว ปฏิทินในมือถือจะเตือนให้เอง</p>
+      <p class="note">กด "ตั้งเตือน" ในแต่ละวันโปรโมชั่น จะเปิด Google Calendar พร้อมนัดวันเริ่มโพสต์ให้ กดบันทึกครั้งเดียว ปฏิทินในมือถือจะเตือนให้เอง</p>
       <div class="links" id="remAll"></div>
       <h2 style="margin-top:22px">ติดตรงไหน ทักมาคุยได้</h2>
       <p class="note">อยากได้ไอเดียเพิ่ม หรืออยากให้ช่วยดูคอนเทนต์ร้าน</p>
@@ -275,12 +300,13 @@ h1{font-weight:500;font-size:clamp(24px,4.6vw,34px);line-height:1.2;margin:0;let
 
 <div class="sheet" id="help" role="dialog" aria-modal="true" aria-labelledby="hh">
   <div class="panel">
-    <div class="ph"><h3 id="hh">ใช้ง่าย 4 ขั้น</h3><button class="x" id="closeHelp" aria-label="ปิด">✕</button></div>
+    <div class="ph"><h3 id="hh">ใช้ง่าย 5 ขั้น</h3><button class="x" id="closeHelp" aria-label="ปิด">✕</button></div>
     <ol class="steps">
       <li><div><b>กรอกข้อมูลร้าน</b>ในแท็บ "ร้านของฉัน" กรอกครั้งเดียว เครื่องจำไว้ให้</div></li>
-      <li><div><b>เปิดแท็บ "วันนี้" ทุกครั้งที่เข้ามา</b>บอกว่าต้องทำอะไร วันขายถัดไปอีกกี่วัน และช่วงเงินเดือนออกของเดือนนี้</div></li>
-      <li><div><b>กดที่วันขาย แล้วกด "ก๊อป prompt"</b>เอาไปวางใน ChatGPT หรือ Gemini ได้ไอเดียโปรและแคปชันทันที</div></li>
-      <li><div><b>กด ☆ วันที่จะทำโปร แล้วกด "ตั้งเตือน"</b>ปฏิทินในมือถือจะเตือนก่อนถึงวันเริ่มโพสต์ ไม่ต้องจำเอง</div></li>
+      <li><div><b>เปิดแท็บ "วันนี้" ทุกครั้งที่เข้ามา</b>บอกว่าต้องทำอะไร วันโปรโมชั่นถัดไปอีกกี่วัน และช่วงเงินเดือนออกของเดือนนี้</div></li>
+      <li><div><b>กดที่วันโปรโมชั่น แล้วกด "ก๊อป prompt"</b>เอาไปวางใน ChatGPT หรือ Gemini ได้ไอเดียโปรและแคปชันทันที</div></li>
+      <li><div><b>กด ☆ เพื่อเพิ่มใน "วันโปรของฉัน" แล้วกด "ตั้งเตือน"</b>ปฏิทินในมือถือจะเตือนก่อนถึงวันเริ่มโพสต์ ไม่ต้องจำเอง<span class="sub">💡 ไม่เลือกก็ได้ ระบบจะแสดงทุกวันโปรโมชั่นให้อัตโนมัติ<br>ถ้าเลือก ☆ ไว้ ความคืบหน้าจะนับเฉพาะวันโปรของฉัน เลือก 4–6 วันที่เข้ากับร้านก็พอ ไม่ต้องทำทุกเทศกาล</span></div></li>
+      <li><div><b>เตรียมคอนเทนต์เสร็จ กด ✓</b>ดูความคืบหน้าได้ที่แท็บ "วันนี้" และกด "สัปดาห์นี้" เพื่อวางงานล่วงหน้าทั้งสัปดาห์</div></li>
     </ol>
     <p class="hint">เก็บไว้ใช้ทั้งปี: ถ้าเปิดจาก IG ให้กด ⋯ แล้วเลือก "เปิดในเบราว์เซอร์" จากนั้นกดแชร์ แล้วเลือก "เพิ่มไปยังหน้าจอโฮม"</p>
     <div class="row-btn"><button class="b1" id="startBtn" style="flex:1">เริ่มกรอกข้อมูลร้าน</button></div>
@@ -369,7 +395,7 @@ const mk=d=>d.getFullYear()*12+d.getMonth();
 const find=id=>EV.find(x=>x.id===id)||PAY.find(x=>x.id===id);
 
 let shop=ls.get("mm27_shop",{shop:"",prod:"",price:"",cust:""});
-let done=ls.get("mm27_done",{}),pick=ls.get("mm27_pick",{}),filter="all";
+let done=ls.get("mm27_done",{}),pick=ls.get("mm27_pick",{}),filter="all",view=ls.get("mm27_view","today");
 const MINK=mk(PAY[0].s),MAXK=mk(PAY[PAY.length-1].s);
 let calK=Math.min(MAXK,Math.max(MINK,mk(today)));
 
@@ -382,7 +408,7 @@ const filled=()=>Object.values(F).filter(k=>shop[k]).length;
 for(const k in F){$(k).value=shop[F[k]]||"";const h=e=>{shop[F[k]]=e.target.value.trim();e.target.classList.remove("miss");ls.set("mm27_shop",shop);renderAll()};$(k).addEventListener(k==="pCat"?"change":"input",h)}
 
 function evStatus(e){const a=dd(e.s,today),z=dd(e.d,today);
- if(z<0)return{k:"past",t:"ผ่านไปแล้ว"};if(z===0)return{k:"now",t:"วันนี้วันขาย"};
+ if(z<0)return{k:"past",t:"ผ่านไปแล้ว"};if(z===0)return{k:"now",t:"วันนี้วันโปรโมชั่น"};
  if(a<=0)return{k:"now",t:"เริ่มโพสต์ได้เลย"};return{k:"wait",t:"เริ่มโพสต์อีก "+a+" วัน"}}
 function payStatus(p){if(dd(p.e,today)<0)return{k:"past",t:"ผ่านไปแล้ว"};const a=dd(p.s,today);
  return a<=0?{k:"now",t:"ตอนนี้แหละ ลูกค้าเพิ่งได้เงิน"}:{k:"wait",t:"อีก "+a+" วัน"}}
@@ -397,17 +423,50 @@ function gcal(title,date,details,recur){const e=new Date(date);e.setDate(e.getDa
 function remLink(x){
  if(x.t==="pay"){return gcal("💰 เงินเดือนออก ทำโปรเล็กๆ",x.s,"ช่วงวันที่ 25 ถึงสิ้นเดือน ลูกค้าเพิ่งได้เงิน\nไอเดีย: ส่งฟรี / ของแถม / ซื้อ 2 คุ้มกว่า / ทักลูกค้าเก่า\nเปิด prompt: "+LINK,"RRULE:FREQ=MONTHLY;BYMONTHDAY=25;UNTIL=20271231")}
  const day=dd(x.s,today)>0?x.s:today;
- return gcal("เริ่มโพสต์โปร "+x.n+" ("+fmt(x.d)+")",day,"วันขาย: "+fmt(x.d)+" "+be(x.d)+"\nไอเดีย: "+idea(x)+"\nเปิด prompt: "+LINK)}
+ return gcal("เริ่มโพสต์โปร "+x.n+" ("+fmt(x.d)+")",day,"วันโปรโมชั่น: "+fmt(x.d)+" "+be(x.d)+"\nไอเดีย: "+idea(x)+"\nเปิด prompt: "+LINK)}
 const remA=(x,label)=>'<a class="b2" href="'+remLink(x)+'" target="_blank" rel="noopener">🔔 '+(label||"ตั้งเตือนในปฏิทิน")+'</a>';
 
 function renderStats(){
  const e=nextEv(),p=nextPay(),np=EV.filter(x=>pick[x.id]).length,left=EV.filter(x=>dd(x.d,today)>=0).length;
  const pn=p?dd(p.s,today):0;
  $("stats").innerHTML=
- '<button class="stat" data-o="'+(e?e.id:"")+'"><b class="num">'+(e?dd(e.d,today):"–")+'</b><span>วันถึง'+(e?esc(e.n):"วันขาย")+'</span></button>'+
+ '<button class="stat" data-go="year" data-fset="pick"><b class="num">'+np+'</b><span>☆ วันโปรของฉัน</span></button>'+
+ '<button class="stat" data-o="'+(e?e.id:"")+'"><b class="num">'+(e?dd(e.d,today):"–")+'</b><span>วันถึง'+(e?esc(e.n):"วันโปรโมชั่น")+'</span></button>'+
  '<button class="stat" data-o="'+(p?p.id:"")+'"><b class="num">'+(p?(pn<=0?"ตอนนี้":pn):"–")+'</b><span>'+(p&&pn<=0?"ช่วงเงินเดือนออก":"วันถึงเงินเดือนออก")+'</span></button>'+
- '<button class="stat" data-go="year" data-fset="pick"><b class="num">'+np+'</b><span>วันที่ฉันจะทำโปร</span></button>'+
- '<button class="stat" data-go="year" data-fset="all"><b class="num">'+left+'</b><span>วันขายที่เหลือในปี</span></button>';
+ '<button class="stat" data-go="year" data-fset="all"><b class="num">'+left+'</b><span>วันโปรโมชั่นที่เหลือในปี</span></button>';
+}
+
+const ckLi=(id,label,tag)=>'<li class="'+(done[id]?"did":"")+'"><button class="ck'+(done[id]?" on":"")+'" data-d="'+id+'" aria-label="เตรียมเสร็จ" aria-pressed="'+!!done[id]+'">'+(done[id]?"✓":"")+'</button><span class="tt"><button data-o="'+id+'">'+label+'</button></span><span class="tag">'+tag+'</span></li>';
+const dayLab=d=>{const n=dd(d,today);return n===0?"วันนี้":n===1?"พรุ่งนี้":"วัน"+WD[d.getDay()]+" "+fmt(d)};
+function weekList(){
+ const we=new Date(today);we.setDate(we.getDate()+6);
+ const I=[];
+ for(const x of EV){const z=dd(x.d,today),a=dd(x.s,today);if(z<0||dd(x.s,we)>0)continue;
+  if(z<=6)I.push({k:x.d,h:ckLi(x.id,"วันโปรโมชั่น "+esc(x.n)+" พร้อมรับออเดอร์","วันโปรโมชั่น")});
+  else if(a>0)I.push({k:x.s,h:ckLi(x.id,"เริ่มโพสต์โปร"+esc(x.n),"ขาย "+fmt(x.d))});
+  else I.push({k:today,h:ckLi(x.id,"โพสต์โปร"+esc(x.n)+" ต่อเนื่อง","ขาย "+fmt(x.d))})}
+ const p=nextPay();
+ if(p&&dd(p.s,we)<=0){if(dd(p.s,today)<=0)I.push({k:today,h:ckLi(p.id,"ทำโปรเงินเดือนออก","ถึง "+fmt(p.e))});else I.push({k:p.s,h:ckLi(p.id,"เริ่มโปรเงินเดือนออก",rng(p))})}
+ I.sort((a,b)=>a.k-b.k);
+ const need=filled()<NF;
+ let h=need?'<li><span class="dot">○</span><span class="tt"><button data-go="shop">กรอกข้อมูลร้านให้ครบ ('+filled()+'/'+NF+')</button></span></li>':"",last=null;
+ for(const i of I){if(!last||!same(last,i.k)){last=i.k;h+='<li class="wkh">'+dayLab(i.k)+'</li>'}h+=i.h}
+ return{h,n:I.length+(need?1:0),d:I.length}}
+
+function renderDash(){
+ const pk=EV.filter(e=>pick[e.id]),base=pk.length?pk:EV;
+ const dn=base.filter(e=>done[e.id]),tot=base.length,pct=tot?Math.round(dn.length/tot*100):0;
+ const up=base.filter(e=>!done[e.id]&&dd(e.d,today)>=0),hot=up.filter(e=>dd(e.s,today)<=0);
+ const payN=PAY.filter(p=>done[p.id]).length;
+ const msg=tot&&dn.length===tot?"เตรียมครบทุกวันแล้ว เก่งมากค่ะ 🎉":hot.length?"มี "+hot.length+" โปรที่ถึงเวลาโพสต์แล้ว เริ่มจากอันใกล้สุดก่อน":up[0]?"ถัดไป: "+esc(up[0].n)+" เริ่มโพสต์ "+fmt(up[0].s):"";
+ const chip=e=>{const h=dd(e.s,today)<=0;return '<li><button class="'+(h?"hot":"")+'" data-o="'+e.id+'">'+esc(e.n)+' · '+(h?"ถึงเวลาโพสต์":"อีก "+dd(e.s,today)+" วันเริ่มโพสต์")+'</button></li>'};
+ $("dash").innerHTML='<h2>ความคืบหน้าของฉัน <small>'+(pk.length?"จากวันโปรของฉัน ☆":"จากวันโปรโมชั่นทั้งปี · กด ☆ เพิ่มวันโปรของฉัน จะเห็นชัดขึ้น")+'</small></h2>'+
+ '<div class="dgrid"><div><div class="dnum"><b class="num">'+dn.length+'</b><span>/ '+tot+' วัน เตรียมเสร็จแล้ว</span></div>'+
+ '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><i style="width:'+pct+'%"></i></div>'+
+ '<p class="meta">'+msg+'</p>'+(payN?'<p class="meta">💰 โปรเงินเดือนออก ทำแล้ว '+payN+' เดือน</p>':'')+'</div>'+
+ '<div><p class="dsub">ต้องเตรียม (ใกล้สุดก่อน)</p><ul class="dl">'+(up.length?up.slice(0,5).map(chip).join(""):'<li class="none">ไม่มีค้างแล้ว</li>')+'</ul>'+
+ '<p class="dsub">เตรียมเสร็จแล้ว ✓</p><ul class="dl">'+(dn.length?dn.map(e=>'<li><button class="ok" data-o="'+e.id+'">✓ '+esc(e.n)+'</button></li>').join(""):'<li class="none">ยังไม่มี กด ✓ เมื่อเตรียมคอนเทนต์ของวันไหนเสร็จ</li>')+'</ul>'+
+ (dn.length?'<button class="b2" data-go="year" data-fset="done" style="margin-top:2px">ดูทั้งหมดที่เตรียมเสร็จ</button>':'')+'</div></div>';
 }
 
 function renderToday(){
@@ -427,15 +486,20 @@ function renderToday(){
   else if(a<=14)L.push('<li><span class="dot">·</span><span class="tt"><button data-o="'+x.id+'">เริ่มโพสต์โปร'+esc(x.n)+'</button></span><span class="tag">'+fmt(x.s)+'</span></li>')}
  if(p&&dd(p.s,today)<=0)L.push('<li class="'+(done[p.id]?"did":"")+'"><button class="ck'+(done[p.id]?" on":"")+'" data-d="'+p.id+'" aria-label="ทำแล้ว" aria-pressed="'+!!done[p.id]+'">'+(done[p.id]?"✓":"")+'</button><span class="tt"><button data-o="'+p.id+'">ทำโปรเงินเดือนออก</button></span><span class="tag">ถึง '+fmt(p.e)+'</span></li>');
  else if(p&&dd(p.s,today)<=7)L.push('<li><span class="dot">·</span><span class="tt"><button data-o="'+p.id+'">เตรียมโปรเงินเดือนออก</button></span><span class="tag">'+fmt(p.s)+'</span></li>');
- $("todo").innerHTML=L.join("")||'<li><span class="dot">·</span><span class="tt">ยังไม่มีงานด่วน ลองเลือกวันที่จะทำโปรในแท็บ "ทั้งปี"</span></li>';
- $("todoN").textContent=L.length?L.length+" รายการ":"";
+ document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===view));
+ if(view==="week"){const W=weekList();
+  $("todo").innerHTML=W.d?W.h:W.h+'<li><span class="dot">·</span><span class="tt">สัปดาห์นี้ยังว่าง ไม่มีวันโปรโมชั่นหรือวันเริ่มโพสต์ ใช้เวลานี้เตรียมรูปสินค้าล่วงหน้าได้เลย</span></li>';
+  $("todoN").textContent=W.n?W.n+" รายการ":""}
+ else{$("todo").innerHTML=L.join("")||'<li><span class="dot">·</span><span class="tt">ยังไม่มีงานด่วน ลองกด ☆ เลือกวันโปรของฉันในแท็บ "ทั้งปี"</span></li>';
+  $("todoN").textContent=L.length?L.length+" รายการ":""}
+ renderDash();
 
  if(e){const n=dd(e.d,today),a=dd(e.s,today);
-  $("next").innerHTML='<h2>วันขายถัดไป <small>'+(pick[e.id]?"☆ วันที่คุณเลือก":(isBig(e)?"วันโปรใหญ่":""))+'</small></h2>'+
+  $("next").innerHTML='<h2>วันโปรโมชั่นถัดไป <small>'+(pick[e.id]?"☆ วันโปรของฉัน":(isBig(e)?"วันโปรใหญ่":""))+'</small></h2>'+
   '<p class="nm">'+esc(e.n)+'</p><div class="big">'+(n===0?'<b class="num">วันนี้</b>':'<b class="num">'+n+'</b><span>วัน · '+fmt(e.d)+" "+be(e.d)+'</span>')+'</div>'+
   '<p class="meta">'+(a>0?"เริ่มโพสต์ "+fmt(e.s)+" (อีก "+a+" วัน)":"ถึงเวลาโพสต์แล้ว")+' · ไอเดีย: '+esc(idea(e))+'</p>'+
   '<div class="row-btn"><button class="b1" data-o="'+e.id+'">ขอ prompt</button>'+remA(e,"ตั้งเตือน")+'</div>'}
- else $("next").innerHTML='<h2>วันขายถัดไป</h2><p class="nm">ปี 2027 จบแล้ว ขอบคุณที่ใช้นะคะ</p>';
+ else $("next").innerHTML='<h2>วันโปรโมชั่นถัดไป</h2><p class="nm">ปี 2027 จบแล้ว ขอบคุณที่ใช้นะคะ</p>';
 
  if(p){const st=payStatus(p);
   $("payday").hidden=false;
@@ -459,7 +523,7 @@ function renderCal(){
  const tail=(7-((off+n)%7))%7;for(let i=0;i<tail;i++)h+='<div class="cell blank"></div>';
  $("cal").innerHTML=h;
  const list=ALL.filter(x=>mk(x.d)===calK);
- $("calList").innerHTML='<div class="mh"><h3>ในเดือนนี้</h3><span>'+list.filter(x=>x.t==="ev").length+' วันขาย</span></div>'+list.map(rowHTML).join("");
+ $("calList").innerHTML='<div class="mh"><h3>ในเดือนนี้</h3><span>'+list.filter(x=>x.t==="ev").length+' วันโปรโมชั่น</span></div>'+list.map(rowHTML).join("");
 }
 
 function rowHTML(x){
@@ -469,17 +533,17 @@ function rowHTML(x){
  const st=evStatus(x);
  return '<div class="row'+(st.k==="past"?" past":"")+'"><div class="d"><b class="num">'+x.d.getDate()+'</b><span>'+TM[x.d.getMonth()]+'</span></div>'+
  '<button class="t" data-o="'+x.id+'"><strong>'+esc(x.n)+(isBig(x)?" · วันโปรใหญ่":"")+'</strong><em>'+st.t+(st.k==="wait"?" ("+fmt(x.s)+")":"")+' · '+esc(idea(x))+'</em></button>'+
- '<div class="acts"><button class="ib'+(pick[x.id]?" on":"")+'" data-k="'+x.id+'" aria-pressed="'+!!pick[x.id]+'" aria-label="จะทำโปรวันนี้">☆</button>'+
+ '<div class="acts"><button class="ib'+(pick[x.id]?" on":"")+'" data-k="'+x.id+'" aria-pressed="'+!!pick[x.id]+'" aria-label="เพิ่มในวันโปรของฉัน">☆</button>'+
  '<button class="ib'+(done[x.id]?" on":"")+'" data-d="'+x.id+'" aria-pressed="'+!!done[x.id]+'" aria-label="เตรียมเสร็จ">✓</button></div></div>'}
 
 function renderYear(){
  let list=ALL;
- if(filter==="big")list=EV.filter(isBig);if(filter==="pay")list=PAY;if(filter==="pick")list=EV.filter(e=>pick[e.id]);
- let h=filter==="big"?'<p class="hint">วันโปรใหญ่ = แคมเปญใหญ่ของ Shopee/Lazada (6.6, 9.9, 11.11, 12.12) + วันที่ขายดีของหมวด'+(catName()||"สินค้าทั่วไป")+(shop.cat?"":" · เลือกหมวดสินค้าในแท็บ \"ร้านของฉัน\" แล้ววันโปรใหญ่จะตรงกับร้านมากขึ้น")+'</p>':filter==="all"?'<p class="hint">กด ☆ = วันที่จะทำโปร · กด ✓ = เตรียมเสร็จแล้ว · กดชื่อวันเพื่อดู prompt และตั้งเตือน</p>':"",m=-1;
+ if(filter==="big")list=EV.filter(isBig);if(filter==="pay")list=PAY;if(filter==="pick")list=EV.filter(e=>pick[e.id]);if(filter==="done")list=ALL.filter(x=>done[x.id]);
+ let h=filter==="big"?'<p class="hint">วันโปรใหญ่ = แคมเปญใหญ่ของ Shopee/Lazada (6.6, 9.9, 11.11, 12.12) + วันที่ขายดีของหมวด'+(catName()||"สินค้าทั่วไป")+(shop.cat?"":" · เลือกหมวดสินค้าในแท็บ \"ร้านของฉัน\" แล้ววันโปรใหญ่จะตรงกับร้านมากขึ้น")+'</p>':filter==="all"?'<p class="hint">กด ☆ = เพิ่มในวันโปรของฉัน · กด ✓ = เตรียมเสร็จแล้ว · กดชื่อวันเพื่อดู prompt และตั้งเตือน</p>':"",m=-1;
  for(const x of list){const k=mk(x.d);
-  if(k!==m){m=k;const c=EV.filter(e=>mk(e.d)===k).length;h+='<div class="mh"><h3>'+FM[x.d.getMonth()]+" "+be(x.d)+'</h3><span>'+(c?c+" วันขาย":"")+'</span></div>'}
+  if(k!==m){m=k;const c=EV.filter(e=>mk(e.d)===k).length;h+='<div class="mh"><h3>'+FM[x.d.getMonth()]+" "+be(x.d)+'</h3><span>'+(c?c+" วันโปรโมชั่น":"")+'</span></div>'}
   h+=rowHTML(x)}
- $("days").innerHTML=list.length?h:'<p class="empty">ยังไม่ได้เลือกวันไหน กด ☆ ที่วันที่เข้ากับร้าน 4–6 วันก็พอค่ะ</p>';
+ $("days").innerHTML=list.length?h:(filter==="done"?'<p class="empty">ยังไม่มีวันที่เตรียมเสร็จ กด ✓ เมื่อเตรียมคอนเทนต์ของวันไหนเสร็จแล้ว</p>':'<p class="empty">ยังไม่มีวันโปรของฉัน กด ☆ ที่วันที่เข้ากับร้าน 4–6 วันก็พอค่ะ</p>');
 }
 
 const LAB={pShop:"ชื่อร้าน",pCat:"หมวดสินค้า",pProd:"ขายอะไร",pPrice:"ช่วงราคา",pCust:"ลูกค้าหลัก"};
@@ -502,7 +566,7 @@ function renderShop(){saveState();
  const p=nextPay(),pk=EV.filter(e=>pick[e.id]&&dd(e.d,today)>=0);
  let h=p?remA(p,"เตือนเงินเดือนออกทุกวันที่ 25"):"";
  h+=pk.map(e=>remA(e,"เตือนเริ่มโพสต์ "+e.n)).join("");
- if(!pk.length)h+='<p class="note" style="margin:4px 0 0">เลือกวันที่จะทำโปร (☆) แล้วปุ่มตั้งเตือนของวันนั้นจะมาอยู่ตรงนี้</p>';
+ if(!pk.length)h+='<p class="note" style="margin:4px 0 0">เพิ่มวันโปรของฉัน (☆) แล้วปุ่มตั้งเตือนของวันนั้นจะมาอยู่ตรงนี้</p>';
  $("remAll").innerHTML=h;
 }
 
@@ -522,12 +586,12 @@ function openO(id){const x=find(id);if(!x)return;
   ["แคปชันเงินเดือนออก",ABOUT+"\n\nเขียนแคปชันขายช่วงเงินเดือนออก ("+r+")\nลูกค้าช่วงนี้: "+PAYINS+"\nให้ลูกค้ารู้สึกว่าได้ให้รางวัลตัวเอง น้ำเสียงเป็นกันเอง ไม่เกิน 5 บรรทัด\nมีราคา + วิธีสั่ง + โปรหมด "+fmt(x.e)+"\nขอ 3 แบบ"],
   ["ข้อความทักลูกค้าเก่า",ABOUT+"\n\nช่วยเขียนข้อความสั้นๆ ทักลูกค้าเก่าทางแชท แจ้งโปรเงินเดือนออก ("+r+")\nอ่านแล้วไม่รู้สึกว่าโดนขายของ ไม่เกิน 3 บรรทัด ขอ 3 แบบ"]];
  }else{const N=x.n,dt=fmt(x.d)+" "+be(x.d);title=N;
-  head='<p class="meta" style="margin-top:6px">วันขาย '+dt+' · เริ่มโพสต์ '+fmt(x.s)+' · '+evStatus(x).t+'</p><p class="meta">ช่วงนี้ลูกค้ามัก: '+esc(INS[x.n]||x.i)+'</p>'+
-  '<div class="row-btn"><button class="b2'+(pick[x.id]?" on":"")+'" data-k="'+x.id+'">'+(pick[x.id]?"☆ จะทำโปรวันนี้ ✓":"☆ จะทำโปรวันนี้")+'</button>'+
+  head='<p class="meta" style="margin-top:6px">วันโปรโมชั่น '+dt+' · เริ่มโพสต์ '+fmt(x.s)+' · '+evStatus(x).t+'</p><p class="meta">ช่วงนี้ลูกค้ามัก: '+esc(INS[x.n]||x.i)+'</p>'+
+  '<div class="row-btn"><button class="b2'+(pick[x.id]?" on":"")+'" data-k="'+x.id+'">'+(pick[x.id]?"★ อยู่ในวันโปรของฉัน":"☆ เพิ่มในวันโปรของฉัน")+'</button>'+
   '<button class="b2'+(done[x.id]?" on":"")+'" data-d="'+x.id+'">'+(done[x.id]?"✓ เตรียมเสร็จ":"เตรียมเสร็จ")+'</button>'+remA(x)+'</div>';
   const IN=INS[x.n]||x.i;
   ps=[["คิดโปร",ABOUT+"\n\nช่วง "+N+" ("+dt+") ลูกค้ามัก: "+IN+"\n\nช่วยคิดโปร 3 แบบสำหรับ "+N+RULE+"\n(มุมที่ร้านหมวดนี้มักใช้: "+idea(x)+" ใช้หรือไม่ใช้ก็ได้ ถ้าไม่เข้ากับสินค้าให้คิดใหม่)"+ASK],
-  ["แผนโพสต์ 7 วันก่อนวันขาย",ABOUT+"\n\nอีก 7 วันจะถึง "+N+" ("+dt+")\nช่วงนี้ลูกค้ามัก: "+IN+"\nช่วยวางแผนโพสต์วันละ 1 โพสต์ ให้ลูกค้าค่อยๆ อยากซื้อ จนซื้อในวันโปร\nแต่ละวันบอก: ไอเดียรูปหรือวิดีโอ + แคปชันสั้นๆ ที่ใช้สินค้าของร้านจริง"],
+  ["แผนโพสต์ 7 วันก่อนวันโปรโมชั่น",ABOUT+"\n\nอีก 7 วันจะถึง "+N+" ("+dt+")\nช่วงนี้ลูกค้ามัก: "+IN+"\nช่วยวางแผนโพสต์วันละ 1 โพสต์ ให้ลูกค้าค่อยๆ อยากซื้อ จนซื้อในวันโปร\nแต่ละวันบอก: ไอเดียรูปหรือวิดีโอ + แคปชันสั้นๆ ที่ใช้สินค้าของร้านจริง"],
   ["แคปชันขายของ",ABOUT+"\n\nเขียนแคปชันขายสำหรับ "+N+"\nช่วงนี้ลูกค้ามัก: "+IN+(shop.hero?"\nเน้นสินค้า: "+shop.hero:"")+"\nน้ำเสียงเป็นกันเอง ไม่เกิน 5 บรรทัด มีราคา + วิธีสั่ง + วันปิดรับออเดอร์\nขอ 3 แบบ"]]}
  $("sh").textContent=title;
  $("sbody").dataset.id=id;
@@ -547,8 +611,10 @@ document.addEventListener("click",ev=>{
  if(b.dataset.tab){go(b.dataset.tab)}
  else if(b.dataset.go){closeP();if(b.dataset.fset)setF(b.dataset.fset);go(b.dataset.go);window.scrollTo({top:0,behavior:"smooth"})}
  else if(b.dataset.f){setF(b.dataset.f)}
+ else if(b.dataset.v){view=b.dataset.v;ls.set("mm27_view",view);renderToday()}
  else if(b.dataset.k){pick[b.dataset.k]=!pick[b.dataset.k];ls.set("mm27_pick",pick);renderAll();refreshSheet()}
- else if(b.dataset.d){done[b.dataset.d]=!done[b.dataset.d];ls.set("mm27_done",done);renderAll();refreshSheet()}
+ else if(b.dataset.d){const id=b.dataset.d;done[id]=!done[id];ls.set("mm27_done",done);renderAll();refreshSheet();
+  if(done[id]){const x=find(id);if(x)toast("✓ "+(x.t==="pay"?"โปรเงินเดือนออก":x.n)+" เตรียมเสร็จแล้ว")}}
  else if(b.dataset.o){openO(b.dataset.o)}
  else if(b.dataset.c){const t=$("pt"+b.dataset.c).textContent;
   const ok=()=>{b.textContent="ก๊อปแล้ว ✓ ไปวางในแอป AI ได้เลย";setTimeout(()=>b.textContent="ก๊อป prompt นี้",1800)};
