@@ -150,6 +150,13 @@ h1{font-weight:500;font-size:clamp(24px,4.6vw,34px);line-height:1.2;margin:0;let
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .note{font-size:13.5px;color:var(--muted);margin:0 0 14px}
 .links{display:grid;gap:8px}
+.save{width:100%;min-height:50px;margin-top:6px;font-size:15px}
+.save.done{background:transparent;color:var(--fg);border:1px solid var(--fg)}
+.savemsg{font-size:13.5px;margin:10px 0 0;min-height:1em}
+.savemsg.err{color:var(--fg);font-weight:500}
+.f input.miss,.f select.miss{border-color:var(--fg);border-width:2px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--fg);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:20;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 .foot{margin-top:36px;text-align:center;font-size:12.5px;color:var(--muted)}
 
 /* sheet */
@@ -237,6 +244,8 @@ h1{font-weight:500;font-size:clamp(24px,4.6vw,34px);line-height:1.2;margin:0;let
         <div class="f"><label for="pPrice">ช่วงราคา</label><input id="pPrice" placeholder="290–590 บาท"></div>
         <div class="f"><label for="pCust">ลูกค้าหลัก</label><input id="pCust" placeholder="สาวออฟฟิศ 25–35"></div>
       </div>
+      <button class="b1 save" id="saveShop" type="button">บันทึกข้อมูลร้าน</button>
+      <p class="savemsg" id="saveMsg" aria-live="polite"></p>
     </div>
     <div class="box">
       <h2>การแจ้งเตือน</h2>
@@ -251,6 +260,8 @@ h1{font-weight:500;font-size:clamp(24px,4.6vw,34px);line-height:1.2;margin:0;let
 
 <p class="foot">ทำโดย Reeya | Mommode · IG @mommode<br>วันเปิดเทอมเป็นวันโดยประมาณ ตามกรอบของกระทรวงศึกษาฯ เช็กประกาศของโรงเรียนอีกครั้ง</p>
 </div>
+
+<div class="toast" id="toast" role="status"></div>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh">
   <div class="panel">
@@ -362,7 +373,7 @@ const TIPS=["โพสต์ล่วงหน้า 7 วันก่อนว�
 const F={pShop:"shop",pCat:"cat",pProd:"prod",pPrice:"price",pCust:"cust"};
 const NF=Object.keys(F).length;
 const filled=()=>Object.values(F).filter(k=>shop[k]).length;
-for(const k in F){$(k).value=shop[F[k]]||"";const h=e=>{shop[F[k]]=e.target.value.trim();ls.set("mm27_shop",shop);renderAll()};$(k).addEventListener(k==="pCat"?"change":"input",h)}
+for(const k in F){$(k).value=shop[F[k]]||"";const h=e=>{shop[F[k]]=e.target.value.trim();e.target.classList.remove("miss");ls.set("mm27_shop",shop);renderAll()};$(k).addEventListener(k==="pCat"?"change":"input",h)}
 
 function evStatus(e){const a=dd(e.s,today),z=dd(e.d,today);
  if(z<0)return{k:"past",t:"ผ่านไปแล้ว"};if(z===0)return{k:"now",t:"วันนี้วันขาย"};
@@ -465,7 +476,22 @@ function renderYear(){
  $("days").innerHTML=list.length?h:'<p class="empty">ยังไม่ได้เลือกวันไหน กด ☆ ที่วันที่เข้ากับร้าน 4–6 วันก็พอค่ะ</p>';
 }
 
-function renderShop(){
+const LAB={pShop:"ชื่อร้าน",pCat:"หมวดสินค้า",pProd:"ขายอะไร",pPrice:"ช่วงราคา",pCust:"ลูกค้าหลัก"};
+const snap=()=>JSON.stringify(Object.values(F).map(k=>shop[k]||""));
+function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("show"),2400)}
+function saveState(){const b=$("saveShop"),saved=ls.get("mm27_saved","")===snap()&&filled()===NF;
+ b.classList.toggle("done",saved);b.textContent=saved?"✓ บันทึกแล้ว":(ls.get("mm27_saved","")?"บันทึกการเปลี่ยนแปลง":"บันทึกข้อมูลร้าน");
+ if(!saved&&$("saveMsg").dataset.k==="ok"){$("saveMsg").textContent="";$("saveMsg").dataset.k=""}}
+function saveShop(){
+ const miss=Object.keys(F).filter(k=>!shop[F[k]]);
+ Object.keys(F).forEach(k=>$(k).classList.toggle("miss",miss.includes(k)));
+ const m=$("saveMsg");
+ if(miss.length){m.className="savemsg err";m.dataset.k="err";m.textContent="ยังขาด: "+miss.map(k=>LAB[k]).join(", ");$(miss[0]).focus();return}
+ ls.set("mm27_shop",shop);ls.set("mm27_saved",snap());
+ m.className="savemsg";m.dataset.k="ok";m.textContent="✓ บันทึกข้อมูลร้านแล้ว ทุก prompt และไอเดียจะใช้ข้อมูลนี้ แก้ไขได้ทุกเมื่อ";
+ saveState();renderAll();toast("✓ บันทึกข้อมูลร้านแล้ว");
+}
+function renderShop(){saveState();
  $("prog").textContent=filled()===NF?"✓ ครบแล้ว":"กรอกแล้ว "+filled()+"/"+NF;
  const p=nextPay(),pk=EV.filter(e=>pick[e.id]&&dd(e.d,today)>=0);
  let h=p?remA(p,"เตือนเงินเดือนออกทุกวันที่ 25"):"";
@@ -521,6 +547,7 @@ document.addEventListener("click",ev=>{
  else if(b.id==="calP"){calK=Math.max(MINK,calK-1);renderCal()}
  else if(b.id==="calN"){calK=Math.min(MAXK,calK+1);renderCal()}
  else if(b.id==="theme"){root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";ls.set("mm27_theme",root.dataset.theme);setThemeBtn()}
+ else if(b.id==="saveShop"){saveShop()}
  else if(b.id==="close"){closeP()}
  else if(b.id==="openHelp"){$("help").classList.add("open");$("closeHelp").focus()}
  else if(b.id==="closeHelp"){closeH()}
