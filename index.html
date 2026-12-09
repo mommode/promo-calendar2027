@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-title" content="Promo Calendar">
+<meta name="theme-color" content="#3E2A2A">
+<meta property="og:title" content="Mommode Promo Calendar 2027">
+<meta property="og:description" content="ปฏิทินโปรแม่ค้า รู้ก่อนทุกวันขาย พร้อม prompt ให้ AI ช่วยคิดโปร ฟรี by @mommode">
+<title>Mommode Promo Calendar 2027</title>
+<meta name="claude:search" content="Mommode Promo Calendar 2027: a minimalist promotion planner dashboard for Thai online sellers for 2027 by Mommode. Tabs for Today (greeting, seller tip of the day, to-do checklist, next sales day countdown, monthly payday window 25th to month end), Calendar (month grid with sales days, posting start days and payday shading), Year (every sales day with filters) and My shop (shop details used to fill AI prompts, contact). Each day opens ready-filled AI prompts to copy, a pick and done toggle, and a Google Calendar reminder; payday has a monthly repeating reminder. Light and dark mode, three colours only: burgundy, pastel blue and white.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&family=Gluten:wght@700&display=swap" rel="stylesheet">
+<style>
+/* Three colours only: burgundy #3E2A2A, sky #C3DCEB, white #FFFFFF (tints of these for lines and surfaces).
+   Light = white page, burgundy ink, sky accents. Dark = deep burgundy page, white ink, sky accents.
+   Prompt for all Thai text; Prompt numerals with tabular figures. */
+:root{--B:#3E2A2A;--S:#C3DCEB;--W:#FFFFFF;
+--bg:var(--W);--fg:var(--B);--surf:color-mix(in srgb,var(--S) 20%,var(--W));--surf2:color-mix(in srgb,var(--S) 45%,var(--W));
+--line:color-mix(in srgb,var(--B) 12%,var(--W));--muted:color-mix(in srgb,var(--B) 62%,var(--W));
+--head:var(--B);--headfg:var(--W);--btn:var(--B);--btnfg:var(--W);--acc:var(--S);--accfg:var(--B);color-scheme:light}
+:root[data-theme=dark]{--bg:color-mix(in srgb,var(--B) 78%,#000);--fg:var(--W);--surf:var(--B);--surf2:color-mix(in srgb,var(--S) 16%,var(--B));
+--line:color-mix(in srgb,var(--W) 12%,var(--B));--muted:color-mix(in srgb,var(--W) 66%,var(--B));
+--head:var(--B);--headfg:var(--W);--btn:var(--S);--btnfg:var(--B);--acc:var(--S);--accfg:var(--B);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font:400 15px/1.65 Prompt,system-ui,sans-serif;overflow-x:clip;transition:background .25s,color .25s}
+button,input,a{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--S);outline-offset:2px}
+.num{font-family:Prompt,system-ui,sans-serif;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums lining-nums}
+.wrap{max-width:1120px;margin:0 auto;padding:16px max(14px,3.5vw) 56px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* header */
+.hero{background:var(--head);color:var(--headfg);border-radius:20px;padding:22px clamp(18px,3vw,30px) 22px}
+:root[data-theme=dark] .hero{border:1px solid var(--line)}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.brand{font-family:Gluten,cursive;font-size:16px;line-height:1.2;margin:0 0 8px;color:var(--W);letter-spacing:.01em;text-shadow:0 2px 0 rgba(0,0,0,.28),0 6px 16px rgba(0,0,0,.35)}
+h1{font-weight:500;font-size:clamp(24px,4.6vw,34px);line-height:1.2;margin:0;letter-spacing:-.01em}
+.lead{margin:4px 0 0;font-size:14px;opacity:.75;font-weight:300}
+.tools{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.tool{min-height:38px;min-width:38px;padding:4px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--W) 28%,transparent);font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.tool:hover{background:color-mix(in srgb,var(--W) 10%,transparent)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.tool .tx{display:none}}
+.stat{background:var(--S);color:var(--B);border-radius:14px;padding:12px 14px;text-align:left}
+.stat:nth-child(n+3){background:color-mix(in srgb,var(--W) 9%,transparent);color:var(--W)}
+.stat b{display:block;font-size:30px;line-height:1}
+.stat span{display:block;font-size:12.5px;margin-top:6px;line-height:1.35}
+
+/* tabs */
+.tabs{display:flex;gap:4px;margin:18px 0 18px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tab{padding:10px 14px;font-size:14.5px;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;min-height:44px}
+.tab[aria-selected=true]{color:var(--fg);border-color:var(--fg);font-weight:500}
+
+/* blocks */
+.box{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--bg)}
+.box h2{font-size:15px;font-weight:500;margin:0 0 12px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.box h2 small{font-size:12.5px;color:var(--muted);font-weight:400}
+.cols{display:grid;gap:14px;margin-top:14px}
+@media(min-width:820px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+
+.greet{background:var(--surf);border:0}
+.greet .date{font-size:12.5px;color:var(--muted);margin:0}
+.greet h2{font-size:clamp(22px,4vw,28px);font-weight:500;margin:2px 0 14px;display:block}
+.quote{border-left:2px solid var(--fg);background:var(--bg);border-radius:0 10px 10px 0;padding:10px 14px;font-size:14.5px}
+.quote small{display:block;font-size:12px;color:var(--muted)}
+.upnext{margin:10px 0 0;font-size:14px;background:var(--bg);border-radius:10px;padding:8px 14px}
+.upnext b{font-weight:500}
+
+.todo{list-style:none;margin:0;padding:0}
+.todo li{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.todo li:last-child{border-bottom:0}
+.ck{flex:none;width:22px;height:22px;border:1.5px solid var(--fg);border-radius:6px;display:grid;place-items:center;font-size:13px;margin-top:2px}
+.ck.on{background:var(--fg);color:var(--bg)}
+.todo li.did .tt{text-decoration:line-through;color:var(--muted)}
+.todo .tt{flex:1}
+.todo .tt button{text-align:left;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+.dot{flex:none;width:22px;text-align:center;color:var(--muted)}
+.tag{font-size:11.5px;border-radius:999px;padding:1px 9px;background:var(--surf2);white-space:nowrap;align-self:center}
+
+.next .nm{font-size:20px;font-weight:500;margin:0}
+.big{display:flex;align-items:baseline;gap:8px;margin:6px 0 2px}
+.big b{font-size:64px;line-height:1;font-weight:400}
+.big span{font-size:15px;color:var(--muted)}
+.meta{font-size:13.5px;color:var(--muted);margin:0}
+.row-btn{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.b1,.b2{min-height:42px;border-radius:10px;padding:6px 14px;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.b1{background:var(--btn);color:var(--btnfg);font-weight:500}
+.b2{border:1px solid var(--line)}
+.b2.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+
+.payday{margin-top:14px;background:var(--acc);color:var(--accfg);border-radius:16px;padding:20px 22px;display:grid;gap:14px}
+@media(min-width:820px){.payday{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}}
+.payday h2{margin:0;font-size:15px;font-weight:500}
+.payday .rng{font-size:clamp(44px,9vw,60px);line-height:1;margin:6px 0}
+.payday p{margin:0;font-size:14px}
+.pill{display:inline-block;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:500;background:var(--B);color:var(--W);margin-top:8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0;padding:0;list-style:none}
+.chips li{font-size:13px;border:1px solid color-mix(in srgb,var(--B) 25%,transparent);border-radius:999px;padding:2px 11px}
+.payday .b1{background:var(--B);color:var(--W)}
+.payday .b2{border-color:color-mix(in srgb,var(--B) 30%,transparent)}
+
+/* calendar */
+.calhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.calhead h2{margin:0;font-size:20px;font-weight:500}
+.nav{display:flex;gap:6px}
+.nav button{width:40px;height:40px;border:1px solid var(--line);border-radius:10px;font-size:18px}
+.nav button:disabled{opacity:.3;cursor:default}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);border-radius:12px;overflow:hidden}
+.wd{font-size:12px;color:var(--muted);padding:6px 8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surf)}
+.cell{min-height:92px;padding:6px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:3px}
+.cell.pay{background:var(--surf2)}
+.cell.blank{background:color-mix(in srgb,var(--line) 35%,transparent)}
+.cell .n{font-size:12.5px;color:var(--muted)}
+.cell.today .n{background:var(--fg);color:var(--bg);border-radius:999px;width:24px;height:24px;display:grid;place-items:center}
+.ce{font-size:11.5px;line-height:1.3;text-align:left;border-radius:6px;padding:2px 6px;background:var(--fg);color:var(--bg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cs{font-size:11px;line-height:1.3;text-align:left;border-radius:6px;padding:1px 6px;border:1px dashed var(--muted);color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:640px){.cell{min-height:64px;padding:4px}.ce,.cs{font-size:0;padding:0;height:6px;border-radius:3px}.cs{border-style:solid}}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:10px 0 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+/* rows */
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px}
+.fb{min-height:38px;border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:13.5px}
+.fb[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.mh{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 4px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.mh h3{margin:0;font-size:16px;font-weight:500}
+.mh span{font-size:12.5px;color:var(--muted)}
+.row{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line)}
+.row.past{opacity:.45}
+.row .d{text-align:center;line-height:1}
+.row .d b{display:block;font-size:24px}
+.row .d span{font-size:11.5px;color:var(--muted)}
+.row .t{text-align:left}
+.row .t strong{font-weight:500;font-size:15.5px;display:block;line-height:1.35}
+.row .t em{font-style:normal;font-size:13px;color:var(--muted)}
+.row.payr{background:var(--surf2);border-radius:12px;border-bottom:0;margin:6px 0}
+.row .acts{display:flex;gap:6px}
+.ib{width:40px;height:40px;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;font-size:15px}
+.ib.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px;margin-top:14px}
+
+/* shop */
+.f{display:grid;gap:4px;margin-bottom:12px}
+.f label{font-size:13px;color:var(--muted)}
+.f input,.f select{width:100%;min-height:46px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);font-size:16px}
+.f input:focus,.f select:focus{outline:none;border-color:var(--fg)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.note{font-size:13.5px;color:var(--muted);margin:0 0 14px}
+.links{display:grid;gap:8px}
+.foot{margin-top:36px;text-align:center;font-size:12.5px;color:var(--muted)}
+
+/* sheet */
+.sheet{position:fixed;inset:0;background:color-mix(in srgb,var(--B) 55%,transparent);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.sheet.open{display:flex}
+.panel{background:var(--bg);color:var(--fg);width:100%;max-width:600px;max-height:90vh;overflow:auto;border-radius:20px 20px 0 0;padding:22px 20px 28px;animation:up .2s ease-out}
+@keyframes up{from{transform:translateY(20px);opacity:.5}to{transform:none;opacity:1}}
+@media(min-width:700px){.sheet{align-items:center}.panel{border-radius:20px}}
+.ph{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.ph h3{margin:0;font-size:22px;font-weight:500;line-height:1.3}
+.x{width:40px;height:40px;border:1px solid var(--line);border-radius:10px;flex:none}
+.pr{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.pr h4{margin:0 0 8px;font-size:14px;font-weight:500}
+.pr p{margin:0 0 10px;white-space:pre-wrap;font-size:14px;background:var(--surf);border-radius:10px;padding:12px 14px}
+.pr .b1{width:100%}
+.hint{font-size:13px;color:var(--muted);margin:10px 0 0}
+.steps{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.steps li::before{content:counter(s);font-family:Prompt,sans-serif;font-size:20px;line-height:1.3;font-weight:500}
+.steps b{display:block;font-weight:500}
+</style>
+<script>try{const t=localStorage.getItem("mm27_theme");document.documentElement.dataset.theme=t?JSON.parse(t):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){document.documentElement.dataset.theme="light"}</script>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="hero-top">
+    <div>
+      <p class="brand">Mommode</p>
+      <h1>Promo Calendar 2027</h1>
+      <p class="lead">ปฏิทินโปรแม่ค้า รู้ก่อนทุกวันขาย พร้อม prompt ให้ AI ช่วยคิดโปร</p>
+    </div>
+    <div class="tools">
+      <button class="tool" id="theme" aria-label="สลับโหมดมืดหรือสว่าง"></button>
+      <button class="tool" id="openHelp">?<span class="tx"> วิธีใช้</span></button>
+      <button class="tool" id="share">↗<span class="tx"> แชร์</span></button>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="หน้า">
+  <button class="tab" role="tab" data-tab="today" aria-selected="true">วันนี้</button>
+  <button class="tab" role="tab" data-tab="cal" aria-selected="false">ปฏิทิน</button>
+  <button class="tab" role="tab" data-tab="year" aria-selected="false">ทั้งปี</button>
+  <button class="tab" role="tab" data-tab="shop" aria-selected="false">ร้านของฉัน</button>
+</nav>
+
+<section id="t-today" role="tabpanel">
+  <div class="box greet" id="greet"></div>
+  <div class="cols">
+    <div class="box"><h2>สิ่งที่ต้องทำ <small id="todoN"></small></h2><ul class="todo" id="todo"></ul></div>
+    <div class="box next" id="next"></div>
+  </div>
+  <div class="payday" id="payday"></div>
+</section>
+
+<section id="t-cal" role="tabpanel" hidden>
+  <div class="calhead"><h2 id="calT"></h2><div class="nav"><button id="calP" aria-label="เดือนก่อน">‹</button><button id="calN" aria-label="เดือนถัดไป">›</button></div></div>
+  <div class="cal" id="cal"></div>
+  <p class="legend"><span><i style="background:var(--fg)"></i>วันขาย</span><span><i style="border:1px dashed var(--muted)"></i>เริ่มโพสต์</span><span><i style="background:var(--surf2)"></i>เงินเดือนออก</span></p>
+  <div id="calList"></div>
+</section>
+
+<section id="t-year" role="tabpanel" hidden>
+  <div class="filters" role="group" aria-label="แสดง">
+    <button class="fb" data-f="all" aria-pressed="true">ทั้งหมด</button>
+    <button class="fb" data-f="big" aria-pressed="false">วันโปรใหญ่</button>
+    <button class="fb" data-f="pay" aria-pressed="false">เงินเดือนออก</button>
+    <button class="fb" data-f="pick" aria-pressed="false">วันที่ฉันจะทำโปร</button>
+  </div>
+  <div id="days"></div>
+</section>
+
+<section id="t-shop" role="tabpanel" hidden>
+  <div class="cols" style="margin-top:0">
+    <div class="box">
+      <h2>ข้อมูลร้าน <small id="prog"></small></h2>
+      <p class="note">กรอกครั้งเดียว ทุก prompt จะใส่ข้อมูลร้านให้เอง ข้อมูลเก็บไว้ในเครื่องนี้เท่านั้น</p>
+      <div class="f"><label for="pShop">ชื่อร้าน</label><input id="pShop" placeholder="เช่น ร้านคุกกี้แม่ส้ม"></div>
+      <div class="f"><label for="pCat">หมวดสินค้า</label><select id="pCat"><option value="">เลือกหมวดสินค้า</option><option value="fashion">เสื้อผ้า / แฟชั่น</option><option value="jewelry">เครื่องประดับ / แอคเซสซอรี่</option><option value="beauty">ความงาม / สกินแคร์</option><option value="food">อาหาร / ขนม / เครื่องดื่ม</option><option value="home">ของใช้ในบ้าน / ของตกแต่ง</option><option value="kids">แม่และเด็ก</option><option value="health">สุขภาพ / อาหารเสริม</option><option value="service">คอร์ส / บริการ</option><option value="stay">โรงแรม / รีสอร์ท / ที่พัก</option><option value="other">อื่นๆ</option></select></div>
+      <div class="f"><label for="pProd">ขายอะไร (บอกให้ละเอียดนิดนึง)</label><input id="pProd" placeholder="เช่น สร้อยและต่างหูสแตนเลส สไตล์มินิมอล"></div>
+      <div class="two">
+        <div class="f"><label for="pPrice">ช่วงราคา</label><input id="pPrice" placeholder="290–590 บาท"></div>
+        <div class="f"><label for="pCust">ลูกค้าหลัก</label><input id="pCust" placeholder="สาวออฟฟิศ 25–35"></div>
+      </div>
+    </div>
+    <div class="box">
+      <h2>การแจ้งเตือน</h2>
+      <p class="note">กด "ตั้งเตือน" ในแต่ละวันขาย จะเปิด Google Calendar พร้อมนัดวันเริ่มโพสต์ให้ กดบันทึกครั้งเดียว ปฏิทินในมือถือจะเตือนให้เอง</p>
+      <div class="links" id="remAll"></div>
+      <h2 style="margin-top:22px">ติดตรงไหน ทักมาคุยได้</h2>
+      <p class="note">อยากได้ไอเดียเพิ่ม หรืออยากให้ช่วยดูคอนเทนต์ร้าน</p>
+      <div class="links" id="talk"></div>
+    </div>
+  </div>
+</section>
+
+<p class="foot">ทำโดย Reeya | Mommode · IG @mommode<br>วันเปิดเทอมเป็นวันโดยประมาณ ตามกรอบของกระทรวงศึกษาฯ เช็กประกาศของโรงเรียนอีกครั้ง</p>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh">
+  <div class="panel">
+    <div class="ph"><h3 id="sh"></h3><button class="x" id="close" aria-label="ปิด">✕</button></div>
+    <div id="sbody"></div>
+  </div>
+</div>
+
+<div class="sheet" id="help" role="dialog" aria-modal="true" aria-labelledby="hh">
+  <div class="panel">
+    <div class="ph"><h3 id="hh">ใช้ง่าย 4 ขั้น</h3><button class="x" id="closeHelp" aria-label="ปิด">✕</button></div>
+    <ol class="steps">
+      <li><div><b>กรอกข้อมูลร้าน</b>ในแท็บ "ร้านของฉัน" กรอกครั้งเดียว เครื่องจำไว้ให้</div></li>
+      <li><div><b>เปิดแท็บ "วันนี้" ทุกครั้งที่เข้ามา</b>บอกว่าต้องทำอะไร วันขายถัดไปอีกกี่วัน และช่วงเงินเดือนออกของเดือนนี้</div></li>
+      <li><div><b>กดที่วันขาย แล้วกด "ก๊อป prompt"</b>เอาไปวางใน ChatGPT หรือ Gemini ได้ไอเดียโปรและแคปชันทันที</div></li>
+      <li><div><b>กด ☆ วันที่จะทำโปร แล้วกด "ตั้งเตือน"</b>ปฏิทินในมือถือจะเตือนก่อนถึงวันเริ่มโพสต์ ไม่ต้องจำเอง</div></li>
+    </ol>
+    <p class="hint">เก็บไว้ใช้ทั้งปี: ถ้าเปิดจาก IG ให้กด ⋯ แล้วเลือก "เปิดในเบราว์เซอร์" จากนั้นกดแชร์ แล้วเลือก "เพิ่มไปยังหน้าจอโฮม"</p>
+    <div class="row-btn"><button class="b1" id="startBtn" style="flex:1">เริ่มกรอกข้อมูลร้าน</button></div>
+  </div>
+</div>
+
+<script>
+{
+const LINK="https://mommode.github.io/promo-calendar2027/";
+const ME={ig:"mommode",email:"",community:"",communityName:""};
+const $=id=>document.getElementById(id);
+const root=document.documentElement;
+const ls={get(k,v){try{const x=localStorage.getItem(k);return x?JSON.parse(x):v}catch(e){return v}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function setThemeBtn(){const d=root.dataset.theme==="dark";$("theme").innerHTML=d?'☀<span class="tx"> โหมดสว่าง</span>':'☾<span class="tx"> โหมดมืด</span>'}
+setThemeBtn();
+
+const TK=[];
+if(ME.ig)TK.push('<a class="b1" href="https://ig.me/m/'+ME.ig+'" target="_blank" rel="noopener">DM ทาง Instagram @'+ME.ig+'</a>');
+if(ME.community)TK.push('<a class="b2" href="'+ME.community+'" target="_blank" rel="noopener">เข้า'+esc(ME.communityName)+'</a>');
+if(ME.email)TK.push('<a class="b2" href="mailto:'+ME.email+'">อีเมล '+esc(ME.email)+'</a>');
+$("talk").innerHTML=TK.join("");
+
+function pd(x){const[y,m,d]=x.split("-").map(Number);return new Date(y,m-1,d)}
+const EV=[
+["2026-12-26","2027-01-01","ปีใหม่","ของติดบ้านปีนี้ / โปรเปิดปี",0],
+["2027-01-01","2027-01-09","วันเด็ก","ของขวัญเด็ก / ของที่แม่ๆ ชอบ",0],
+["2027-01-09","2027-01-16","วันครู","ของขวัญครู ไม่เกิน 300.-",0],
+["2027-01-25","2027-02-06","ตรุษจีน","สินค้าสีแดง-ทอง / เซ็ตมงคล",0],
+["2027-02-01","2027-02-14","วาเลนไทน์","ของขวัญแฟน / ให้ตัวเอง / ให้เพื่อน",0],
+["2027-02-25","2027-03-03","3.3","โปรเลขคู่แรกของปี",0],
+["2027-03-28","2027-04-04","4.4","โปรเลขคู่ / ล้างสต็อกก่อนสงกรานต์",0],
+["2027-04-01","2027-04-13","สงกรานต์ (13–15 เม.ย.)","ของฝาก / ของหน้าร้อน / แจ้งวันปิดรับออเดอร์",0],
+["2027-04-28","2027-05-05","5.5","โปรเลขคู่",0],
+["2027-05-01","2027-05-17","เปิดเทอม (ประมาณ 17 พ.ค.)","ของใช้ไปโรงเรียน / ตัวช่วยแม่ตอนเช้า",0],
+["2027-05-30","2027-06-06","6.6 มิดเยียร์","โปรกลางปี / ขอบคุณลูกค้าครึ่งปีแรก",1],
+["2027-06-30","2027-07-07","7.7","โปรเลขคู่ / สินค้าหน้าฝน",0],
+["2027-08-01","2027-08-08","8.8","โปรเลขคู่ เชื่อมกับวันแม่",0],
+["2027-07-25","2027-08-12","วันแม่","ของขวัญให้แม่ / รีวิวลูกค้าที่ซื้อให้แม่",1],
+["2027-09-01","2027-09-09","9.9","โปรใหญ่ครึ่งปีหลัง / เปิดตัวสินค้าใหม่",1],
+["2027-10-03","2027-10-10","10.10","เปิดพรีออเดอร์ของขวัญปีใหม่",0],
+["2027-11-01","2027-11-11","11.11","โปรใหญ่สุดของปี / เซ็ตคุ้ม",1],
+["2027-11-01","2027-11-13","ลอยกระทง (13 พ.ย.)","ชุดไทย / ของเที่ยวงาน",0],
+["2027-11-19","2027-11-26","แบล็คฟรายเดย์","ลดราคาจำกัดเวลา 24 ชม.",0],
+["2027-11-25","2027-12-05","วันพ่อ","ของขวัญให้พ่อ",0],
+["2027-12-01","2027-12-12","12.12","โปรส่งท้ายปี / กระเช้าปีใหม่",1],
+["2027-12-10","2027-12-25","คริสต์มาส","ของขวัญจับฉลาก 300–500.-",0],
+["2027-12-20","2027-12-31","ส่งท้ายปี","แจ้งวันปิดรับออเดอร์ / ขอบคุณลูกค้าทั้งปี",0]
+].map(([s,d,n,i,b])=>({t:"ev",id:d+"-"+n.slice(0,3),s:pd(s),d:pd(d),n,i,b:!!b})).sort((a,b)=>a.d-b.d);
+const TY={"ปีใหม่":"fest","วันเด็ก":"gift","วันครู":"gift","ตรุษจีน":"fest","วาเลนไทน์":"gift","สงกรานต์ (13–15 เม.ย.)":"fest","เปิดเทอม (ประมาณ 17 พ.ค.)":"school","วันแม่":"gift","ลอยกระทง (13 พ.ย.)":"fest","วันพ่อ":"gift","คริสต์มาส":"gift","ส่งท้ายปี":"fest"};
+EV.forEach(e=>{e.ty=TY[e.n]||"sale";e.s0=e.s});
+const LEAD={stay:30};
+function applyStart(){const L=LEAD[shop.cat];EV.forEach(e=>{if(L){const x=new Date(e.d);x.setDate(x.getDate()-L);e.s=x<e.s0?x:e.s0}else e.s=e.s0})}
+const CAT={
+fashion:{n:"เสื้อผ้า / แฟชั่น",gift:"เซ็ตของขวัญพร้อมกล่อง หรือบัตรของขวัญ ไม่ต้องเดาไซส์",fest:"ชุดใส่ไปงาน/ปาร์ตี้ แต่งตามธีมเทศกาล",sale:"ซื้อเป็นเซ็ตมิกซ์แอนด์แมตช์ ซื้อคู่คุ้มกว่า",school:"ลุคใหม่ใส่ไปทำงาน/ไปเรียน"},
+jewelry:{n:"เครื่องประดับ / แอคเซสซอรี่",gift:"กล่องของขวัญพร้อมการ์ด / สลักชื่อ / ชิ้นคู่",fest:"ชิ้นเด่นใส่ไปงาน / สายมูเสริมดวงรับเทศกาล",sale:"เซ็ตสร้อย+ต่างหู ซื้อเป็นชุดคุ้มกว่า",school:"ชิ้นเรียบๆ ใส่ได้ทุกวัน ไปทำงานหรือไปเรียน"},
+beauty:{n:"ความงาม / สกินแคร์",gift:"เซ็ตของขวัญ / ขนาดทดลองหลายชิ้น",fest:"แต่งหน้าไปงาน / ผิวพร้อมเที่ยวช่วงเทศกาล",sale:"ซื้อคู่ใช้ได้นานขึ้น ตุนของคุ้มกว่า",school:"รูทีนง่ายๆ ตอนเช้าที่รีบ"},
+food:{n:"อาหาร / ขนม / เครื่องดื่ม",gift:"กล่องของขวัญ / กระเช้า / ขนมทำมือพร้อมการ์ด",fest:"เมนูพิเศษเทศกาล / ชุดปาร์ตี้แชร์กัน",sale:"ชุดคุ้มสั่งรวม ส่งฟรีเมื่อครบยอด",school:"ขนม/อาหารเช้าใส่กล่องให้ลูก"},
+home:{n:"ของใช้ในบ้าน / ของตกแต่ง",gift:"ของขวัญขึ้นบ้านใหม่ / ของใช้ให้คนที่รัก",fest:"แต่งบ้านรับเทศกาล / ของติดบ้าน",sale:"ซื้อเป็นเซ็ตใช้ทั้งบ้าน คุ้มกว่า",school:"ของช่วยจัดบ้าน ให้เช้าวุ่นๆ ง่ายขึ้น"},
+kids:{n:"แม่และเด็ก",gift:"ของขวัญเด็ก ห่อพร้อมให้",fest:"ชุด/ของเล่นธีมเทศกาล ถ่ายรูปกับลูก",sale:"ตุนของใช้ลูก ซื้อเยอะคุ้มกว่า",school:"ของใช้ไปโรงเรียน / ตัวช่วยแม่ตอนเช้า"},
+health:{n:"สุขภาพ / อาหารเสริม",gift:"ของขวัญสุขภาพให้พ่อแม่และคนที่รัก",fest:"ตัวช่วยดูแลตัวเองหลังกินเที่ยวช่วงเทศกาล",sale:"ซื้อคอร์สยาว / ซื้อคู่ คุ้มกว่า",school:"ตัวช่วยพลังงานช่วงเรียน/ทำงานหนัก"},
+stay:{n:"โรงแรม / รีสอร์ท / ที่พัก",gift:"บัตรกำนัลห้องพักเป็นของขวัญ / แพ็กเกจคู่รัก",fest:"แพ็กเกจวันหยุดยาว / กิจกรรมฉลองเทศกาลที่ที่พัก",sale:"จองล่วงหน้าราคาพิเศษ / voucher ใช้ได้ทั้งปี",school:"ราคาพิเศษวันธรรมดาช่วงเปิดเทอม / workation"},
+service:{n:"คอร์ส / บริการ",gift:"บัตรของขวัญ / คอร์สให้คนที่รัก",fest:"แพ็กเกจพิเศษช่วงเทศกาล",sale:"จองล่วงหน้า / ซื้อแพ็กคุ้มกว่า",school:"เริ่มต้นเรียนรู้สิ่งใหม่ช่วงเปิดเทอม"}};
+const MEGA=["6.6 มิดเยียร์","9.9","11.11","12.12"];
+const CATBIG={fashion:["สงกรานต์ (13–15 เม.ย.)","ลอยกระทง (13 พ.ย.)","แบล็คฟรายเดย์"],jewelry:["วาเลนไทน์","ตรุษจีน","วันแม่","คริสต์มาส"],beauty:["วาเลนไทน์","สงกรานต์ (13–15 เม.ย.)","วันแม่"],food:["ปีใหม่","ตรุษจีน","วันแม่","คริสต์มาส"],home:["ปีใหม่","ตรุษจีน","แบล็คฟรายเดย์"],kids:["วันเด็ก","เปิดเทอม (ประมาณ 17 พ.ค.)","คริสต์มาส"],health:["ปีใหม่","วันแม่","วันพ่อ"],service:["ปีใหม่","เปิดเทอม (ประมาณ 17 พ.ค.)","แบล็คฟรายเดย์"],stay:["ปีใหม่","วาเลนไทน์","สงกรานต์ (13–15 เม.ย.)","ลอยกระทง (13 พ.ย.)","ส่งท้ายปี"],other:["วันแม่"]};
+const isBig=e=>MEGA.includes(e.n)||(CATBIG[shop.cat]||CATBIG.other).includes(e.n);
+const idea=e=>{const c=CAT[shop.cat];return c?c[e.ty]:e.i};
+const catName=()=>CAT[shop.cat]?CAT[shop.cat].n:"";
+const PAY=[];
+for(let k=0;k<13;k++){const y=k===0?2026:2027,m=k===0?11:k-1;PAY.push({t:"pay",id:"pay-"+y+"-"+m,s:new Date(y,m,25),e:new Date(y,m+1,0),d:new Date(y,m,25)})}
+const ALL=[...EV,...PAY].sort((a,b)=>a.d-b.d||(a.t==="pay")-(b.t==="pay"));
+
+const TM=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
+const FM=["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
+const WD=["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัสบดี","ศุกร์","เสาร์"];
+const t0=new Date();const today=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate());
+const dd=(a,b)=>Math.round((a-b)/864e5);
+const be=d=>d.getFullYear()+543;
+const fmt=d=>d.getDate()+" "+TM[d.getMonth()];
+const rng=p=>p.s.getDate()+"–"+p.e.getDate()+" "+TM[p.s.getMonth()];
+const same=(a,b)=>a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();
+const mk=d=>d.getFullYear()*12+d.getMonth();
+const find=id=>EV.find(x=>x.id===id)||PAY.find(x=>x.id===id);
+
+let shop=ls.get("mm27_shop",{shop:"",prod:"",price:"",cust:""});
+let done=ls.get("mm27_done",{}),pick=ls.get("mm27_pick",{}),filter="all";
+const MINK=mk(PAY[0].s),MAXK=mk(PAY[PAY.length-1].s);
+let calK=Math.min(MAXK,Math.max(MINK,mk(today)));
+
+const TIPS=["โพสต์ล่วงหน้า 7 วันก่อนวันโปร ลูกค้าจะมีเวลาตัดสินใจ","ไม่ต้องลดเยอะ ของแถมเล็กๆ ก็ทำให้ลูกค้ารู้สึกคุ้มได้","บอกวันหมดโปรให้ชัด ลูกค้าจะตัดสินใจเร็วขึ้น","รีวิวลูกค้าจริง 1 รีวิว ช่วยขายได้มากกว่าแคปชันยาวๆ","ทักลูกค้าเก่าก่อนวันโปร เขาซื้อง่ายกว่าลูกค้าใหม่","เลือกทำโปร 4–6 วันที่เข้ากับร้าน ดีกว่าทำทุกเทศกาลจนเหนื่อย","เขียนวิธีสั่งซื้อไว้ท้ายโพสต์ทุกครั้ง ลูกค้าไม่ต้องถาม","ถ่ายรูปสินค้าในแสงธรรมชาติตอนเช้า ภาพจะดูสะอาดและน่าซื้อ"];
+
+const F={pShop:"shop",pCat:"cat",pProd:"prod",pPrice:"price",pCust:"cust"};
+const NF=Object.keys(F).length;
+const filled=()=>Object.values(F).filter(k=>shop[k]).length;
+for(const k in F){$(k).value=shop[F[k]]||"";const h=e=>{shop[F[k]]=e.target.value.trim();ls.set("mm27_shop",shop);renderAll()};$(k).addEventListener(k==="pCat"?"change":"input",h)}
+
+function evStatus(e){const a=dd(e.s,today),z=dd(e.d,today);
+ if(z<0)return{k:"past",t:"ผ่านไปแล้ว"};if(z===0)return{k:"now",t:"วันนี้วันขาย"};
+ if(a<=0)return{k:"now",t:"เริ่มโพสต์ได้เลย"};return{k:"wait",t:"เริ่มโพสต์อีก "+a+" วัน"}}
+function payStatus(p){if(dd(p.e,today)<0)return{k:"past",t:"ผ่านไปแล้ว"};const a=dd(p.s,today);
+ return a<=0?{k:"now",t:"ตอนนี้แหละ ลูกค้าเพิ่งได้เงิน"}:{k:"wait",t:"อีก "+a+" วัน"}}
+const nextEv=()=>{const up=EV.filter(e=>dd(e.d,today)>=0),pk=up.filter(e=>pick[e.id]);return(pk[0]&&up[0]&&dd(pk[0].d,today)<=dd(up[0].d,today)+30)?pk[0]:up[0]};
+const nextPay=()=>PAY.find(p=>dd(p.e,today)>=0);
+
+/* reminders: Google Calendar template links */
+const ymd=d=>d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");
+function gcal(title,date,details,recur){const e=new Date(date);e.setDate(e.getDate()+1);
+ let u="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(title)+"&dates="+ymd(date)+"/"+ymd(e)+"&details="+encodeURIComponent(details);
+ if(recur)u+="&recur="+encodeURIComponent(recur);return u}
+function remLink(x){
+ if(x.t==="pay"){return gcal("💰 เงินเดือนออก ทำโปรเล็กๆ",x.s,"ช่วงวันที่ 25 ถึงสิ้นเดือน ลูกค้าเพิ่งได้เงิน\nไอเดีย: ส่งฟรี / ของแถม / ซื้อ 2 คุ้มกว่า / ทักลูกค้าเก่า\nเปิด prompt: "+LINK,"RRULE:FREQ=MONTHLY;BYMONTHDAY=25;UNTIL=20271231")}
+ const day=dd(x.s,today)>0?x.s:today;
+ return gcal("เริ่มโพสต์โปร "+x.n+" ("+fmt(x.d)+")",day,"วันขาย: "+fmt(x.d)+" "+be(x.d)+"\nไอเดีย: "+idea(x)+"\nเปิด prompt: "+LINK)}
+const remA=(x,label)=>'<a class="b2" href="'+remLink(x)+'" target="_blank" rel="noopener">🔔 '+(label||"ตั้งเตือนในปฏิทิน")+'</a>';
+
+function renderStats(){
+ const e=nextEv(),p=nextPay(),np=EV.filter(x=>pick[x.id]).length,left=EV.filter(x=>dd(x.d,today)>=0).length;
+ const pn=p?dd(p.s,today):0;
+ $("stats").innerHTML=
+ '<button class="stat" data-o="'+(e?e.id:"")+'"><b class="num">'+(e?dd(e.d,today):"–")+'</b><span>วันถึง'+(e?esc(e.n):"วันขาย")+'</span></button>'+
+ '<button class="stat" data-o="'+(p?p.id:"")+'"><b class="num">'+(p?(pn<=0?"ตอนนี้":pn):"–")+'</b><span>'+(p&&pn<=0?"ช่วงเงินเดือนออก":"วันถึงเงินเดือนออก")+'</span></button>'+
+ '<button class="stat" data-go="year" data-fset="pick"><b class="num">'+np+'</b><span>วันที่ฉันจะทำโปร</span></button>'+
+ '<button class="stat" data-go="year" data-fset="all"><b class="num">'+left+'</b><span>วันขายที่เหลือในปี</span></button>';
+}
+
+function renderToday(){
+ const h=t0.getHours(),g=h<11?"สวัสดีตอนเช้า":h<16?"สวัสดีตอนบ่าย":"สวัสดีตอนเย็น";
+ const doy=Math.floor((today-new Date(today.getFullYear(),0,0))/864e5);
+ const e=nextEv(),p=nextPay();
+ const s0=EV.find(x=>dd(x.s,today)>=0);
+ $("greet").innerHTML='<p class="date">วัน'+WD[today.getDay()]+"ที่ "+today.getDate()+" "+FM[today.getMonth()]+" "+be(today)+'</p>'+
+ '<h2>'+g+(shop.shop?' '+esc(shop.shop):'')+'</h2>'+
+ '<div class="quote"><small>ทิปวันนี้</small>'+TIPS[doy%TIPS.length]+'</div>'+
+ (s0?'<p class="upnext">ถัดไป <b>'+fmt(s0.s)+'</b> เริ่มโพสต์โปร'+esc(s0.n)+'</p>':"");
+
+ const L=[];
+ if(filled()<NF)L.push('<li><span class="dot">○</span><span class="tt"><button data-go="shop">กรอกข้อมูลร้านให้ครบ ('+filled()+'/'+NF+')</button></span></li>');
+ for(const x of EV){const a=dd(x.s,today),z=dd(x.d,today);if(z<0)continue;
+  if(a<=0)L.push('<li class="'+(done[x.id]?"did":"")+'"><button class="ck'+(done[x.id]?" on":"")+'" data-d="'+x.id+'" aria-label="เตรียมเสร็จ" aria-pressed="'+!!done[x.id]+'">'+(done[x.id]?"✓":"")+'</button><span class="tt"><button data-o="'+x.id+'">เตรียมโปร'+esc(x.n)+'</button></span><span class="tag">'+(z===0?"วันนี้":"อีก "+z+" วัน")+'</span></li>');
+  else if(a<=14)L.push('<li><span class="dot">·</span><span class="tt"><button data-o="'+x.id+'">เริ่มโพสต์โปร'+esc(x.n)+'</button></span><span class="tag">'+fmt(x.s)+'</span></li>')}
+ if(p&&dd(p.s,today)<=0)L.push('<li class="'+(done[p.id]?"did":"")+'"><button class="ck'+(done[p.id]?" on":"")+'" data-d="'+p.id+'" aria-label="ทำแล้ว" aria-pressed="'+!!done[p.id]+'">'+(done[p.id]?"✓":"")+'</button><span class="tt"><button data-o="'+p.id+'">ทำโปรเงินเดือนออก</button></span><span class="tag">ถึง '+fmt(p.e)+'</span></li>');
+ else if(p&&dd(p.s,today)<=7)L.push('<li><span class="dot">·</span><span class="tt"><button data-o="'+p.id+'">เตรียมโปรเงินเดือนออก</button></span><span class="tag">'+fmt(p.s)+'</span></li>');
+ $("todo").innerHTML=L.join("")||'<li><span class="dot">·</span><span class="tt">ยังไม่มีงานด่วน ลองเลือกวันที่จะทำโปรในแท็บ "ทั้งปี"</span></li>';
+ $("todoN").textContent=L.length?L.length+" รายการ":"";
+
+ if(e){const n=dd(e.d,today),a=dd(e.s,today);
+  $("next").innerHTML='<h2>วันขายถัดไป <small>'+(pick[e.id]?"☆ วันที่คุณเลือก":(isBig(e)?"วันโปรใหญ่":""))+'</small></h2>'+
+  '<p class="nm">'+esc(e.n)+'</p><div class="big">'+(n===0?'<b class="num">วันนี้</b>':'<b class="num">'+n+'</b><span>วัน · '+fmt(e.d)+" "+be(e.d)+'</span>')+'</div>'+
+  '<p class="meta">'+(a>0?"เริ่มโพสต์ "+fmt(e.s)+" (อีก "+a+" วัน)":"ถึงเวลาโพสต์แล้ว")+' · ไอเดีย: '+esc(idea(e))+'</p>'+
+  '<div class="row-btn"><button class="b1" data-o="'+e.id+'">ขอ prompt</button>'+remA(e,"ตั้งเตือน")+'</div>'}
+ else $("next").innerHTML='<h2>วันขายถัดไป</h2><p class="nm">ปี 2027 จบแล้ว ขอบคุณที่ใช้นะคะ</p>';
+
+ if(p){const st=payStatus(p);
+  $("payday").hidden=false;
+  $("payday").innerHTML='<div><h2>💰 เงินเดือนออก ทุกเดือน</h2><p class="rng num">'+rng(p)+'</p><p>วันที่ 25 ถึงสิ้นเดือน ลูกค้าเพิ่งได้เงิน ทำโปรเล็กๆ ได้ทุกเดือน</p><span class="pill">'+st.t+'</span></div>'+
+  '<div><ul class="chips"><li>ส่งฟรี</li><li>ของแถมเล็กๆ</li><li>ซื้อ 2 คุ้มกว่า</li><li>ทักลูกค้าเก่า</li></ul>'+
+  '<div class="row-btn"><button class="b1" data-o="'+p.id+'">ขอ prompt โปรเงินเดือนออก</button>'+remA(p,"เตือนทุกวันที่ 25")+'</div></div>'}
+ else $("payday").hidden=true;
+}
+
+function renderCal(){
+ const y=Math.floor(calK/12),m=calK%12,first=new Date(y,m,1),off=first.getDay(),n=new Date(y,m+1,0).getDate();
+ $("calT").textContent=FM[m]+" "+(y+543);
+ $("calP").disabled=calK<=MINK;$("calN").disabled=calK>=MAXK;
+ let h=["อา","จ","อ","พ","พฤ","ศ","ส"].map(w=>'<div class="wd">'+w+'</div>').join("");
+ for(let i=0;i<off;i++)h+='<div class="cell blank"></div>';
+ for(let d=1;d<=n;d++){const dt=new Date(y,m,d);
+  let c='<div class="cell'+(d>=25?" pay":"")+(same(dt,today)?" today":"")+'"><span class="n">'+d+'</span>';
+  for(const e of EV){if(same(e.d,dt))c+='<button class="ce" data-o="'+e.id+'" title="'+esc(e.n)+'">'+(pick[e.id]?"☆ ":"")+esc(e.n)+'</button>';
+   if(same(e.s,dt))c+='<button class="cs" data-o="'+e.id+'" title="เริ่มโพสต์ '+esc(e.n)+'">เริ่มโพสต์ '+esc(e.n)+'</button>'}
+  h+=c+'</div>'}
+ const tail=(7-((off+n)%7))%7;for(let i=0;i<tail;i++)h+='<div class="cell blank"></div>';
+ $("cal").innerHTML=h;
+ const list=ALL.filter(x=>mk(x.d)===calK);
+ $("calList").innerHTML='<div class="mh"><h3>ในเดือนนี้</h3><span>'+list.filter(x=>x.t==="ev").length+' วันขาย</span></div>'+list.map(rowHTML).join("");
+}
+
+function rowHTML(x){
+ if(x.t==="pay"){const st=payStatus(x);
+  return '<div class="row payr'+(st.k==="past"?" past":"")+'"><div class="d"><b class="num">25</b><span>'+TM[x.s.getMonth()]+'</span></div><button class="t" data-o="'+x.id+'"><strong>💰 เงินเดือนออก '+rng(x)+'</strong><em>'+st.t+' · โปรเล็กๆ ส่งฟรี ของแถม ทักลูกค้าเก่า</em></button>'+
+  '<div class="acts"><button class="ib'+(done[x.id]?" on":"")+'" data-d="'+x.id+'" aria-pressed="'+!!done[x.id]+'" aria-label="ทำแล้ว">✓</button></div></div>'}
+ const st=evStatus(x);
+ return '<div class="row'+(st.k==="past"?" past":"")+'"><div class="d"><b class="num">'+x.d.getDate()+'</b><span>'+TM[x.d.getMonth()]+'</span></div>'+
+ '<button class="t" data-o="'+x.id+'"><strong>'+esc(x.n)+(isBig(x)?" · วันโปรใหญ่":"")+'</strong><em>'+st.t+(st.k==="wait"?" ("+fmt(x.s)+")":"")+' · '+esc(idea(x))+'</em></button>'+
+ '<div class="acts"><button class="ib'+(pick[x.id]?" on":"")+'" data-k="'+x.id+'" aria-pressed="'+!!pick[x.id]+'" aria-label="จะทำโปรวันนี้">☆</button>'+
+ '<button class="ib'+(done[x.id]?" on":"")+'" data-d="'+x.id+'" aria-pressed="'+!!done[x.id]+'" aria-label="เตรียมเสร็จ">✓</button></div></div>'}
+
+function renderYear(){
+ let list=ALL;
+ if(filter==="big")list=EV.filter(isBig);if(filter==="pay")list=PAY;if(filter==="pick")list=EV.filter(e=>pick[e.id]);
+ let h=filter==="big"?'<p class="hint">วันโปรใหญ่ = แคมเปญใหญ่ของ Shopee/Lazada (6.6, 9.9, 11.11, 12.12) + วันที่ขายดีของหมวด'+(catName()||"สินค้าทั่วไป")+(shop.cat?"":" · เลือกหมวดสินค้าในแท็บ \"ร้านของฉัน\" แล้ววันโปรใหญ่จะตรงกับร้านมากขึ้น")+'</p>':filter==="all"?'<p class="hint">กด ☆ = วันที่จะทำโปร · กด ✓ = เตรียมเสร็จแล้ว · กดชื่อวันเพื่อดู prompt และตั้งเตือน</p>':"",m=-1;
+ for(const x of list){const k=mk(x.d);
+  if(k!==m){m=k;const c=EV.filter(e=>mk(e.d)===k).length;h+='<div class="mh"><h3>'+FM[x.d.getMonth()]+" "+be(x.d)+'</h3><span>'+(c?c+" วันขาย":"")+'</span></div>'}
+  h+=rowHTML(x)}
+ $("days").innerHTML=list.length?h:'<p class="empty">ยังไม่ได้เลือกวันไหน กด ☆ ที่วันที่เข้ากับร้าน 4–6 วันก็พอค่ะ</p>';
+}
+
+function renderShop(){
+ $("prog").textContent=filled()===NF?"✓ ครบแล้ว":"กรอกแล้ว "+filled()+"/"+NF;
+ const p=nextPay(),pk=EV.filter(e=>pick[e.id]&&dd(e.d,today)>=0);
+ let h=p?remA(p,"เตือนเงินเดือนออกทุกวันที่ 25"):"";
+ h+=pk.map(e=>remA(e,"เตือนเริ่มโพสต์ "+e.n)).join("");
+ if(!pk.length)h+='<p class="note" style="margin:4px 0 0">เลือกวันที่จะทำโปร (☆) แล้วปุ่มตั้งเตือนของวันนั้นจะมาอยู่ตรงนี้</p>';
+ $("remAll").innerHTML=h;
+}
+
+function renderAll(){applyStart();renderStats();renderToday();renderCal();renderYear();renderShop()}
+
+function v(x,ph){return x?x:"["+ph+"]"}
+function openO(id){const x=find(id);if(!x)return;
+ const P=v(shop.prod,"สินค้า")+(catName()?" (หมวด"+catName()+")":""),R=v(shop.price,"ช่วงราคา"),C=v(shop.cust,"กลุ่มลูกค้า"),S=shop.shop?"ร้าน "+shop.shop+" ":"ร้านของฉัน";
+ const ASK="\nแต่ละแบบบอก: ชื่อโปรที่จำง่าย / รายละเอียดโปร / ทำไมลูกค้ารู้สึกคุ้ม";
+ let ps,title,head;
+ if(x.t==="pay"){const r=rng(x)+" "+be(x.s);title="💰 เงินเดือนออก "+rng(x);
+  head='<p class="meta" style="margin-top:6px">'+payStatus(x).t+' · วันที่ 25 ถึงสิ้นเดือน ทำโปรเล็กๆ ได้ทุกเดือน</p>'+
+  '<div class="row-btn"><button class="b2'+(done[x.id]?" on":"")+'" data-d="'+x.id+'">'+(done[x.id]?"✓ ทำแล้วเดือนนี้":"ทำแล้วเดือนนี้")+'</button>'+remA(x,"เตือนทุกวันที่ 25")+'</div>';
+  ps=[["คิดโปรเงินเดือนออก",S+"ขาย "+P+" ราคา "+R+"\nลูกค้าส่วนใหญ่คือ "+C+"\nช่วงเงินเดือนออก ("+r+") ช่วยคิดโปรเล็กๆ 3 แบบ ที่ทำได้ทุกเดือน ไม่ต้องลดเยอะ\nไอเดียตั้งต้น: ส่งฟรี / ของแถมเล็กๆ / ซื้อ 2 คุ้มกว่า\nให้โปรเข้ากับสินค้าของร้าน"+ASK],
+  ["แคปชันเงินเดือนออก","เขียนแคปชันขาย "+P+" ("+R+") ช่วงเงินเดือนออก\nให้ลูกค้ารู้สึกว่าได้ให้รางวัลตัวเอง น้ำเสียงเป็นกันเอง ไม่เกิน 5 บรรทัด\nมีราคา + วิธีสั่ง + โปรหมด "+fmt(x.e)+"\nขอ 3 แบบ"],
+  ["ข้อความทักลูกค้าเก่า","ช่วยเขียนข้อความสั้นๆ ทักลูกค้าเก่าของ"+S+"ทางแชท\nแจ้งโปรเงินเดือนออก ("+r+")\nอ่านแล้วไม่รู้สึกว่าโดนขายของ ไม่เกิน 3 บรรทัด ขอ 3 แบบ"]];
+ }else{const N=x.n,dt=fmt(x.d)+" "+be(x.d);title=N;
+  head='<p class="meta" style="margin-top:6px">วันขาย '+dt+' · เริ่มโพสต์ '+fmt(x.s)+' · '+evStatus(x).t+'</p><p class="meta">ไอเดีย: '+esc(idea(x))+'</p>'+
+  '<div class="row-btn"><button class="b2'+(pick[x.id]?" on":"")+'" data-k="'+x.id+'">'+(pick[x.id]?"☆ จะทำโปรวันนี้ ✓":"☆ จะทำโปรวันนี้")+'</button>'+
+  '<button class="b2'+(done[x.id]?" on":"")+'" data-d="'+x.id+'">'+(done[x.id]?"✓ เตรียมเสร็จ":"เตรียมเสร็จ")+'</button>'+remA(x)+'</div>';
+  ps=[["คิดโปร",S+"ขาย "+P+" ราคา "+R+"\nลูกค้าส่วนใหญ่คือ "+C+"\nช่วยคิดโปรสำหรับ "+N+" ("+dt+") 3 แบบ\nที่ไม่ต้องลดเยอะ แต่ลูกค้ารู้สึกคุ้ม\nไอเดียตั้งต้นสำหรับสินค้าแบบนี้: "+idea(x)+"\nถ้าไอเดียไม่เข้ากับสินค้า ให้คิดใหม่ให้เข้ากับสินค้าของร้าน"+ASK],
+  ["แผนโพสต์ 7 วันก่อนวันขาย","อีก 7 วันจะถึง "+N+" ("+dt+")\n"+S+"ขาย "+P+" ลูกค้าคือ "+C+"\nช่วยวางแผนโพสต์วันละ 1 โพสต์ ให้ลูกค้าค่อยๆ อยากซื้อ จนซื้อในวันโปร\nบอกไอเดียรูป + แคปชันสั้นๆ ทุกวัน"],
+  ["แคปชันขายของ","เขียนแคปชันขาย "+v(shop.prod,"สินค้า")+" ราคา "+R+" สำหรับ "+N+"\nมุมขาย: "+idea(x)+"\nลูกค้าคือ "+C+"\nน้ำเสียงเป็นกันเอง ไม่เกิน 5 บรรทัด\nมีราคา + วิธีสั่ง + วันปิดรับออเดอร์\nขอ 3 แบบ"]]}
+ $("sh").textContent=title;
+ $("sbody").dataset.id=id;
+ $("sbody").innerHTML=head+'<p class="hint">'+((shop.prod&&shop.price&&shop.cust&&shop.cat)?"ใส่ข้อมูลร้านและหมวดสินค้าให้แล้ว กดก๊อป แล้ววางในแอป AI ที่ใช้ประจำได้เลย":"ยังมีช่อง [ ] อยู่ กรอกข้อมูลร้านในแท็บ \"ร้านของฉัน\" แล้ว prompt จะเติมให้เอง")+'</p>'+
+ ps.map((q,i)=>'<div class="pr"><h4>'+(i+1)+". "+q[0]+'</h4><p id="pt'+i+'">'+esc(q[1])+'</p><button class="b1" data-c="'+i+'">ก๊อป prompt นี้</button></div>').join("");
+ $("sheet").classList.add("open");$("close").focus();
+}
+const closeP=()=>$("sheet").classList.remove("open");
+const closeH=()=>{$("help").classList.remove("open");ls.set("mm27_seen",1)};
+function go(t){document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));
+ ["today","cal","year","shop"].forEach(k=>$("t-"+k).hidden=k!==t)}
+function setF(f){filter=f;document.querySelectorAll(".fb").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f===f));renderYear()}
+function refreshSheet(){if($("sheet").classList.contains("open")){const sc=$("sheet").querySelector(".panel").scrollTop;openO($("sbody").dataset.id);$("sheet").querySelector(".panel").scrollTop=sc}}
+
+document.addEventListener("click",ev=>{
+ const b=ev.target.closest("button");if(!b)return;
+ if(b.dataset.tab){go(b.dataset.tab)}
+ else if(b.dataset.go){closeP();if(b.dataset.fset)setF(b.dataset.fset);go(b.dataset.go);window.scrollTo({top:0,behavior:"smooth"})}
+ else if(b.dataset.f){setF(b.dataset.f)}
+ else if(b.dataset.k){pick[b.dataset.k]=!pick[b.dataset.k];ls.set("mm27_pick",pick);renderAll();refreshSheet()}
+ else if(b.dataset.d){done[b.dataset.d]=!done[b.dataset.d];ls.set("mm27_done",done);renderAll();refreshSheet()}
+ else if(b.dataset.o){openO(b.dataset.o)}
+ else if(b.dataset.c){const t=$("pt"+b.dataset.c).textContent;
+  const ok=()=>{b.textContent="ก๊อปแล้ว ✓ ไปวางในแอป AI ได้เลย";setTimeout(()=>b.textContent="ก๊อป prompt นี้",1800)};
+  try{navigator.clipboard.writeText(t).then(ok,()=>{selectText(b.dataset.c);b.textContent="กดค้างที่ข้อความเพื่อก๊อป"})}catch(e){selectText(b.dataset.c)}}
+ else if(b.id==="calP"){calK=Math.max(MINK,calK-1);renderCal()}
+ else if(b.id==="calN"){calK=Math.min(MAXK,calK+1);renderCal()}
+ else if(b.id==="theme"){root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";ls.set("mm27_theme",root.dataset.theme);setThemeBtn()}
+ else if(b.id==="close"){closeP()}
+ else if(b.id==="openHelp"){$("help").classList.add("open");$("closeHelp").focus()}
+ else if(b.id==="closeHelp"){closeH()}
+ else if(b.id==="startBtn"){closeH();go("shop");setTimeout(()=>$("pShop").focus(),50)}
+ else if(b.id==="share"){const msg="Mommode Promo Calendar 2027 ปฏิทินโปรแม่ค้า ฟรี มี prompt คิดโปรทุกเทศกาล + โปรเงินเดือนออกทุกเดือน ลองใช้ดูนะ 👉 "+LINK+" (by @mommode)";
+  const lab=b.innerHTML,ok=()=>{b.textContent="ก๊อปลิงก์แล้ว ✓";setTimeout(()=>b.innerHTML=lab,2000)};
+  try{navigator.clipboard.writeText(msg).then(ok,()=>{b.textContent=LINK})}catch(e){b.textContent=LINK}}
+});
+function selectText(i){const r=document.createRange();r.selectNodeContents($("pt"+i));const s=getSelection();s.removeAllRanges();s.addRange(r)}
+$("sheet").addEventListener("click",e=>{if(e.target.id==="sheet")closeP()});
+$("help").addEventListener("click",e=>{if(e.target.id==="help")closeH()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeP();if($("help").classList.contains("open"))closeH()}});
+renderAll();
+if(!ls.get("mm27_seen",0)&&!shop.prod)$("help").classList.add("open");
+}
+</script>
+</body>
+</html>
