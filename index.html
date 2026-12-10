@@ -457,14 +457,15 @@ function weekList(){
  return{h,n:I.length+(need?1:0),d:I.length}}
 
 function renderDash(){
- const pk=EV.filter(e=>pick[e.id]),base=pk.length?pk:EV;
+ const near=EV.filter(e=>{const z=dd(e.d,today);return z>=-7&&z<=45});
+ const pk=EV.filter(e=>pick[e.id]),base=pk.length?pk:near;
  const dn=base.filter(e=>done[e.id]),tot=base.length,pct=tot?Math.round(dn.length/tot*100):0;
  const up=base.filter(e=>!done[e.id]&&dd(e.d,today)>=0),hot=up.filter(e=>dd(e.s,today)<=0);
  const payN=PAY.filter(p=>done[p.id]).length;
- const msg=tot&&dn.length===tot?"เตรียมครบทุกวันแล้ว เก่งมากค่ะ 🎉":hot.length?"มี "+hot.length+" โปรที่ถึงเวลาโพสต์แล้ว เริ่มจากอันใกล้สุดก่อน":up[0]?"ถัดไป: "+esc(up[0].n)+" เริ่มโพสต์ "+fmt(up[0].s):"";
- const chip=e=>{const h=dd(e.s,today)<=0;return '<li><button class="'+(h?"hot":"")+'" data-o="'+e.id+'">'+esc(e.n)+' · '+(h?"ถึงเวลาโพสต์":"อีก "+dd(e.s,today)+" วันเริ่มโพสต์")+'</button></li>'};
- $("dash").innerHTML='<h2>ความคืบหน้าของฉัน <small>'+(pk.length?"จากวันโปรของฉัน ☆":"จากวันโปรโมชั่นทั้งปี · กด ☆ เพิ่มวันโปรของฉัน จะเห็นชัดขึ้น")+'</small></h2>'+
- '<div class="dgrid"><div><div class="dnum"><b class="num">'+dn.length+'</b><span>/ '+tot+' วัน เตรียมเสร็จแล้ว</span></div>'+
+ const msg=tot&&dn.length===tot?"เตรียมครบทุกวันแล้ว เก่งมากค่ะ 🎉":hot.length?"ถึงเวลาโพสต์แล้ว "+hot.length+" โปร เริ่มจาก "+esc(hot[0].n)+" ก่อน ("+(dd(hot[0].d,today)===0?"วันนี้":"อีก "+dd(hot[0].d,today)+" วัน")+")":up[0]?"ถัดไป: "+esc(up[0].n)+" เริ่มโพสต์ "+fmt(up[0].s):"";
+ const chip=e=>{const h=dd(e.s,today)<=0;return '<li><button class="'+(h?"hot":"")+'" data-o="'+e.id+'">'+esc(e.n)+' · '+(h?(dd(e.d,today)===0?"วันนี้":"โปรอีก "+dd(e.d,today)+" วัน"):"เริ่มโพสต์อีก "+dd(e.s,today)+" วัน")+'</button></li>'};
+ $("dash").innerHTML='<h2>ความคืบหน้าของฉัน <small>'+(pk.length?"จากวันโปรของฉัน ☆":"วันโปรช่วงนี้ (45 วันข้างหน้า) · กด ☆ เลือกวันโปรของฉัน จะเห็นชัดขึ้น")+'</small></h2>'+
+ '<div class="dgrid"><div><div class="dnum"><b class="num">'+dn.length+'</b><span>/ '+tot+' โปร เตรียมเสร็จแล้ว</span></div>'+
  '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><i style="width:'+pct+'%"></i></div>'+
  '<p class="meta">'+msg+'</p>'+(payN?'<p class="meta">💰 โปรเงินเดือนออก ทำแล้ว '+payN+' เดือน</p>':'')+'</div>'+
  '<div><p class="dsub">ต้องเตรียม (ใกล้สุดก่อน)</p><ul class="dl">'+(up.length?up.slice(0,5).map(chip).join(""):'<li class="none">ไม่มีค้างแล้ว</li>')+'</ul>'+
