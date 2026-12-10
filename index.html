@@ -643,5 +643,63 @@ renderAll();
 if(!ls.get("mm27_seen",0)&&!shop.prod)$("help").classList.add("open");
 }
 </script>
+
+<!-- ===== Email gate: shows once, before first use. Set GATE_URL to switch it on. ===== -->
+<style>
+#gate{position:fixed;inset:0;z-index:999;display:grid;place-items:center;padding:18px;background:color-mix(in srgb,#3E2A2A 55%,transparent);backdrop-filter:blur(6px)}
+#gate[hidden]{display:none}
+.gbox{width:min(420px,100%);background:#3E2A2A;color:#C3DCEB;border-radius:24px;padding:28px 24px 22px;box-shadow:0 20px 50px -20px rgba(0,0,0,.6)}
+.gbox .gbrand{font-family:Gluten,cursive;font-size:18px;margin:0}
+.gbox h2{font-size:22px;line-height:1.3;font-weight:600;margin:10px 0 6px}
+.gbox p{margin:0 0 16px;font-size:14.5px;opacity:.9}
+.gbox label.f{display:block;font-size:13px;margin:10px 0 4px}
+.gbox input[type=text],.gbox input[type=email]{width:100%;min-height:48px;padding:0 14px;border-radius:14px;border:1.5px solid color-mix(in srgb,#C3DCEB 45%,#3E2A2A);background:color-mix(in srgb,#C3DCEB 12%,#3E2A2A);color:#C3DCEB;font-size:16px}
+.gbox .ck{display:flex;gap:10px;align-items:flex-start;margin:14px 0 4px;font-size:13.5px;line-height:1.5}
+.gbox .ck input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:#C3DCEB}
+.gbox button{width:100%;min-height:50px;margin-top:14px;border-radius:14px;background:#C3DCEB;color:#3E2A2A;font-weight:600;font-size:16px}
+.gbox button:disabled{opacity:.6}
+.gbox .gmsg{min-height:20px;margin:10px 0 0;font-size:13.5px}
+.gbox .gsmall{font-size:12px;opacity:.7;margin:10px 0 0}
+</style>
+<div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gTitle">
+  <form class="gbox" id="gForm">
+    <p class="gbrand">Mom mode</p>
+    <h2 id="gTitle">รับปฏิทินโปรแม่ค้า 2027 ฟรี</h2>
+    <p>ใส่อีเมลเพื่อเริ่มใช้ปฏิทิน + prompt คิดโปรทุกเทศกาล</p>
+    <label class="f" for="gName">ชื่อเล่น / ชื่อร้าน (ไม่ใส่ก็ได้)</label>
+    <input id="gName" type="text" autocomplete="given-name" maxlength="80">
+    <label class="f" for="gEmail">อีเมล</label>
+    <input id="gEmail" type="email" required autocomplete="email" placeholder="you@email.com" maxlength="120">
+    <label class="ck"><input id="gOk" type="checkbox" required><span>ยินดีรับเคล็ดลับการตลาดและของแจกฟรีทางอีเมลจาก Mommode (ยกเลิกได้ทุกเมื่อ)</span></label>
+    <button type="submit" id="gBtn">เริ่มใช้ปฏิทินฟรี →</button>
+    <p class="gmsg" id="gMsg" role="status"></p>
+    <p class="gsmall">เราเก็บอีเมลไว้ส่งเคล็ดลับเท่านั้น ไม่แชร์ให้ใคร</p>
+  </form>
+</div>
+<script>
+{
+const GATE_URL = ""; /* paste the Google Apps Script web app URL here */
+const KEY = "mm27_joined";
+let joined = false; try { joined = !!localStorage.getItem(KEY); } catch (e) {}
+const gate = document.getElementById("gate");
+if (GATE_URL && !joined) {
+  gate.hidden = false;
+  document.getElementById("gForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const email = document.getElementById("gEmail").value.trim();
+    const name = document.getElementById("gName").value.trim();
+    const msg = document.getElementById("gMsg"), btn = document.getElementById("gBtn");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = "กรุณาใส่อีเมลให้ถูกต้อง"; return; }
+    btn.disabled = true; msg.textContent = "กำลังส่ง…";
+    try {
+      await fetch(GATE_URL, { method: "POST", mode: "no-cors", body: new URLSearchParams({ name, email, source: "promo-calendar-2027", consent: "yes" }) });
+    } catch (err) {}
+    try { localStorage.setItem(KEY, JSON.stringify({ email, at: Date.now() })); } catch (e) {}
+    msg.textContent = "ขอบคุณค่ะ 💌";
+    setTimeout(() => { gate.hidden = true; }, 600);
+  });
+}
+}
+</script>
 </body>
 </html>
