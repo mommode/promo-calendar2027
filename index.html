@@ -696,8 +696,8 @@ if (GATE_URL && !joined) {
       await fetch(GATE_URL, { method: "POST", mode: "no-cors", body: new URLSearchParams({ name, email, source: "promo-calendar-2027", consent: "yes" }) });
     } catch (err) {}
     try { localStorage.setItem(KEY, JSON.stringify({ email, at: Date.now() })); } catch (e) {}
-    msg.textContent = "ส่งลิงก์ปฏิทินไปที่อีเมลแล้ว 💌 ถ้าไม่เจอ ลองดูใน Spam / Promotions นะคะ";
-    setTimeout(() => { gate.hidden = true; }, 3500);
+    msg.textContent = "เรียบร้อยค่ะ 🤍 เริ่มใช้ได้เลย";
+    setTimeout(() => { gate.hidden = true; }, 1200);
   });
 }
 }
