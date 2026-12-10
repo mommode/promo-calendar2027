@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-title" content="Promo Calendar">
 <meta name="theme-color" content="#3E2A2A">
 <meta property="og:title" content="Mommode Promo Calendar 2027">
-<meta property="og:description" content="ปฏิทินโปรแม่ค้า รู้ก่อนทุกวันโปรโมชั่น พร้อม prompt ให้ AI ช่วยคิดโปร ฟรี by @mommode">
+<meta property="og:description" content="ปฏิทินโปรขายของ รู้ก่อนทุกวันโปรโมชั่น พร้อม prompt ให้ AI ช่วยคิดโปร ฟรี by @mommode">
 <title>Mommode Promo Calendar 2027</title>
 <meta name="claude:search" content="Mommode Promo Calendar 2027: a minimalist promotion planner dashboard for Thai online sellers for 2027 by Mommode. Tabs for Today (greeting, seller tip of the day, progress dashboard of sales days prepared, to-do checklist with today and this-week views, next sales day countdown, monthly payday window 25th to month end), Calendar (month grid with sales days, posting start days and payday shading), Year (every sales day with filters) and My shop (shop details used to fill AI prompts, contact). Each day opens ready-filled AI prompts to copy, a pick and done toggle, and a Google Calendar reminder; payday has a monthly repeating reminder. Light and dark mode, three colours only: burgundy, pastel blue and white.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -211,7 +211,7 @@ h1{font-weight:500;font-size:clamp(24px,4.6vw,34px);line-height:1.2;margin:0;let
     <div>
       <p class="brand">Mommode</p>
       <h1>Promo Calendar 2027</h1>
-      <p class="lead">ปฏิทินโปรแม่ค้า รู้ก่อนทุกวันโปรโมชั่น พร้อม prompt ให้ AI ช่วยคิดโปร</p>
+      <p class="lead">ปฏิทินโปรขายของ รู้ก่อนทุกวันโปรโมชั่น พร้อม prompt ให้ AI ช่วยคิดโปร</p>
     </div>
     <div class="tools">
       <button class="tool" id="theme" aria-label="สลับโหมดมืดหรือสว่าง"></button>
@@ -660,7 +660,7 @@ document.addEventListener("click",ev=>{
  else if(b.id==="openHelp"){$("help").classList.add("open");$("closeHelp").focus()}
  else if(b.id==="closeHelp"){closeH()}
  else if(b.id==="startBtn"){closeH();go("shop");setTimeout(()=>$("pShop").focus(),50)}
- else if(b.id==="share"){const msg="Mommode Promo Calendar 2027 ปฏิทินโปรแม่ค้า ฟรี มี prompt คิดโปรทุกเทศกาล + โปรเงินเดือนออกทุกเดือน ลองใช้ดูนะ 👉 "+LINK+" (by @mommode)";
+ else if(b.id==="share"){const msg="Mommode Promo Calendar 2027 ปฏิทินโปรขายของ ฟรี มี prompt คิดโปรทุกเทศกาล + โปรเงินเดือนออกทุกเดือน ลองใช้ดูนะ 👉 "+LINK+" (by @mommode)";
   const lab=b.innerHTML,ok=()=>{b.textContent="ก๊อปลิงก์แล้ว ✓";setTimeout(()=>b.innerHTML=lab,2000)};
   try{navigator.clipboard.writeText(msg).then(ok,()=>{b.textContent=LINK})}catch(e){b.textContent=LINK}}
 });
@@ -694,7 +694,7 @@ if(!ls.get("mm27_seen",0)&&!shop.prod)$("help").classList.add("open");
 <div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gTitle">
   <form class="gbox" id="gForm">
     <p class="gbrand">Mom mode</p>
-    <h2 id="gTitle">รับปฏิทินโปรแม่ค้า 2027 ฟรี</h2>
+    <h2 id="gTitle">รับปฏิทินโปรขายของ 2027 ฟรี</h2>
     <p>ใส่อีเมลเพื่อเริ่มใช้ปฏิทิน + prompt คิดโปรทุกเทศกาล</p>
     <label class="f" for="gName">ชื่อเล่น / ชื่อร้าน (ไม่ใส่ก็ได้)</label>
     <input id="gName" type="text" autocomplete="given-name" maxlength="80">
