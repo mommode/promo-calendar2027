@@ -222,6 +222,35 @@ h1{font-weight:500;font-size:clamp(24px,4.6vw,34px);line-height:1.2;margin:0;let
   <div class="stats" id="stats"></div>
 </header>
 
+<style>
+#saveTip{display:flex;gap:12px;align-items:flex-start;margin:12px 0 0;padding:14px 16px;border-radius:16px;background:var(--surf2);color:var(--fg);font-size:14px;line-height:1.6}
+#saveTip[hidden]{display:none}
+#saveTip b{font-weight:600}
+#saveTip .x{flex:none;min-width:36px;min-height:36px;border-radius:10px;font-size:18px;line-height:1;opacity:.7}
+#saveTip .x:hover{opacity:1}
+</style>
+<div id="saveTip" hidden role="note">
+  <div style="flex:1">
+    <b>💡 ข้อมูลร้านของคุณเซฟไว้ในเครื่องนี้</b><br>
+    <span id="saveTipText">เปิดใน Safari / Chrome แล้วกด <b>"เพิ่มลงหน้าจอโฮม"</b> จากนั้นเปิดจากไอคอนนั้นทุกครั้ง ข้อมูลจะอยู่ครบ ไม่ต้องกรอกใหม่</span>
+  </div>
+  <button class="x" id="saveTipX" aria-label="ปิด">✕</button>
+</div>
+<script>
+{
+const tip=document.getElementById("saveTip");
+let hide=false;try{hide=!!localStorage.getItem("mm27_tip_home")}catch(e){}
+const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const ua=navigator.userAgent||"";
+const inApp=/Instagram|FBAN|FBAV|Line\/|TikTok|musical_ly|Bytedance/i.test(ua);
+if(!hide&&!standalone){
+  if(inApp)document.getElementById("saveTipText").innerHTML='ตอนนี้เปิดผ่านแอป ข้อมูลอาจหายได้ แนะนำกด <b>⋯</b> มุมขวาบน แล้วเลือก <b>"เปิดในเบราว์เซอร์"</b> จากนั้นกด <b>"เพิ่มลงหน้าจอโฮม"</b> ไว้เปิดครั้งต่อไป';
+  tip.hidden=false;
+}
+document.getElementById("saveTipX").addEventListener("click",()=>{tip.hidden=true;try{localStorage.setItem("mm27_tip_home","1")}catch(e){}});
+}
+</script>
+
 <nav class="tabs" role="tablist" aria-label="หน้า">
   <button class="tab" role="tab" data-tab="today" aria-selected="true">วันนี้</button>
   <button class="tab" role="tab" data-tab="cal" aria-selected="false">ปฏิทิน</button>
