@@ -197,6 +197,8 @@ h1{font-family:Vidaloka,Georgia,serif;font-weight:400;-webkit-text-stroke:1.1px 
 .pr h4{margin:0 0 8px;font-size:14px;font-weight:500}
 .pr p{margin:0 0 10px;white-space:pre-wrap;font-size:14px;background:var(--surf);border-radius:10px;padding:12px 14px}
 .pr .b1{width:100%}
+.pr mark{background:var(--S);color:var(--B);font-weight:600;border-radius:6px;padding:1px 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone;outline:1.5px dashed var(--B);outline-offset:-1.5px}
+:root[data-theme=dark] .pr mark{outline-color:var(--W)}
 .hint{font-size:13px;color:var(--muted);margin:10px 0 0}
 .steps{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:0;counter-reset:s}
 .steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px}
@@ -303,6 +305,7 @@ document.getElementById("saveTipX").addEventListener("click",()=>{tip.hidden=tru
       </div>
       <div class="f"><label for="pUsp">จุดเด่นสินค้า (ไม่บังคับ)</label><input id="pUsp" placeholder="เช่น สแตนเลสแท้ ไม่ลอก ไม่ดำ ใส่อาบน้ำได้"></div>
       <div class="f"><label for="pHero">สินค้าขายดี / อยากดันช่วงนี้ (ไม่บังคับ)</label><input id="pHero" placeholder="เช่น สร้อยจี้หัวใจ 290.-, ต่างหูมุก 190.-"></div>
+      <div class="f"><label for="pOrder">ช่องทางสั่งซื้อ / CTA (แนะนำให้กรอก)</label><input id="pOrder" placeholder="เช่น ทัก LINE @ชื่อร้าน หรือ กดลิงก์ Shopee ในไบโอ"></div>
       <p class="note" style="margin:0 0 12px">ยิ่งบอกละเอียด AI ยิ่งคิดโปรได้ตรงกับร้าน</p>
       <button class="b1 save" id="saveShop" type="button">บันทึกข้อมูลร้าน</button>
       <p class="savemsg" id="saveMsg" aria-live="polite"></p>
@@ -438,7 +441,7 @@ const TIPS=["โพสต์ล่วงหน้า 7 วันก่อนว�
 
 const F={pShop:"shop",pCat:"cat",pProd:"prod",pPrice:"price",pCust:"cust"};
 const NF=Object.keys(F).length;
-for(const [id,k] of [["pUsp","usp"],["pHero","hero"]]){$(id).value=shop[k]||"";$(id).addEventListener("input",e=>{shop[k]=e.target.value.trim();ls.set("mm27_shop",shop);saveState()})}
+for(const [id,k] of [["pUsp","usp"],["pHero","hero"],["pOrder","order"]]){$(id).value=shop[k]||"";$(id).addEventListener("input",e=>{shop[k]=e.target.value.trim();ls.set("mm27_shop",shop);saveState()})}
 const filled=()=>Object.values(F).filter(k=>shop[k]).length;
 for(const k in F){$(k).value=shop[F[k]]||"";const h=e=>{shop[F[k]]=e.target.value.trim();e.target.classList.remove("miss");ls.set("mm27_shop",shop);renderAll()};$(k).addEventListener(k==="pCat"?"change":"input",h)}
 
@@ -583,7 +586,7 @@ function renderYear(){
 }
 
 const LAB={pShop:"ชื่อร้าน",pCat:"หมวดสินค้า",pProd:"ขายอะไร",pPrice:"ช่วงราคา",pCust:"ลูกค้าหลัก"};
-const snap=()=>JSON.stringify([...Object.values(F),"usp","hero"].map(k=>shop[k]||""));
+const snap=()=>JSON.stringify([...Object.values(F),"usp","hero","order"].map(k=>shop[k]||""));
 function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("show"),2400)}
 function saveState(){const b=$("saveShop"),saved=ls.get("mm27_saved","")===snap()&&filled()===NF;
  b.classList.toggle("done",saved);b.textContent=saved?"✓ บันทึกแล้ว":(ls.get("mm27_saved","")?"บันทึกการเปลี่ยนแปลง":"บันทึกข้อมูลร้าน");
@@ -611,7 +614,7 @@ function renderAll(){applyStart();renderStats();renderToday();renderCal();render
 function v(x,ph){return x?x:"["+ph+"]"}
 function openO(id){const x=find(id);if(!x)return;
  const P=v(shop.prod,"สินค้า"),R=v(shop.price,"ช่วงราคา"),C=v(shop.cust,"กลุ่มลูกค้า"),S=shop.shop?"ร้าน "+shop.shop+" ":"ร้านของฉัน";
- const ABOUT="ฉันเป็นเจ้าของ"+(shop.shop?"ร้าน "+shop.shop:"ร้านออนไลน์")+"\nสินค้า: "+P+(catName()?"\nหมวด: "+catName():"")+"\nราคา: "+R+"\nลูกค้าหลัก: "+C+(shop.usp?"\nจุดเด่น: "+shop.usp:"")+(shop.hero?"\nสินค้าที่อยากดัน: "+shop.hero:"");
+ const ABOUT="ฉันเป็นเจ้าของ"+(shop.shop?"ร้าน "+shop.shop:"ร้านออนไลน์")+"\nสินค้า: "+P+(catName()?"\nหมวด: "+catName():"")+"\nราคา: "+R+"\nลูกค้าหลัก: "+C+(shop.usp?"\nจุดเด่น: "+shop.usp:"")+(shop.hero?"\nสินค้าที่อยากดัน: "+shop.hero:"")+"\nช่องทางสั่งซื้อ (ใช้เป็น CTA): "+v(shop.order,"เช่น ทัก LINE @ชื่อร้าน / ลิงก์ Shopee");
  const RULE="\n- ต้องเข้ากับสินค้าของร้านนี้และช่วงเวลานี้จริงๆ\n- ไม่ต้องลดราคาเยอะ แต่ลูกค้ารู้สึกคุ้ม\n- ร้านเล็กทำได้จริง ไม่ต้องลงทุนเยอะ";
  const ASK="\n\nแต่ละแบบบอก: ชื่อโปรที่จำง่าย / รายละเอียด (ราคา ของแถม เงื่อนไข) / ทำไมลูกค้ารู้สึกคุ้ม / ประโยคสั้นๆ ไว้ใช้โพสต์";
  let ps,title,head;
@@ -620,19 +623,19 @@ function openO(id){const x=find(id);if(!x)return;
   '<div class="row-btn"><button class="b2'+(done[x.id]?" on":"")+'" data-d="'+x.id+'">'+(done[x.id]?"✓ ทำแล้วเดือนนี้":"ทำแล้วเดือนนี้")+'</button>'+remA(x,"เตือนทุกวันที่ 25")+'</div>';
   ps=[["คิดโปรเงินเดือนออก",ABOUT+"\n\nช่วงเงินเดือนออก ("+r+"): "+PAYINS+"\n\nช่วยคิดโปรเล็กๆ 3 แบบ ที่ทำซ้ำได้ทุกเดือน"+RULE+"\n(มุมที่ร้านเล็กใช้บ่อย: ส่งฟรี / ของแถมเล็กๆ / ซื้อ 2 คุ้มกว่า ใช้หรือไม่ใช้ก็ได้)"+ASK],
   ["แคปชันเงินเดือนออก",ABOUT+"\n\nเขียนแคปชันขายช่วงเงินเดือนออก ("+r+")\nลูกค้าช่วงนี้: "+PAYINS+"\nให้ลูกค้ารู้สึกว่าได้ให้รางวัลตัวเอง น้ำเสียงเป็นกันเอง ไม่เกิน 5 บรรทัด\nมีราคา + วิธีสั่ง + โปรหมด "+fmt(x.e)+"\nขอ 3 แบบ"],
-  ["ข้อความทักลูกค้าเก่า",ABOUT+"\n\nช่วยเขียนข้อความสั้นๆ ทักลูกค้าเก่าทางแชท แจ้งโปรเงินเดือนออก ("+r+")\nอ่านแล้วไม่รู้สึกว่าโดนขายของ ไม่เกิน 3 บรรทัด ขอ 3 แบบ"]];
+  ["ข้อความทักลูกค้าเก่า",ABOUT+"\n\nช่วยเขียนข้อความสั้นๆ ทักลูกค้าเก่าทางแชท แจ้งโปรเงินเดือนออก ("+r+")\nอ่านแล้วไม่รู้สึกว่าโดนขายของ ไม่เกิน 3 บรรทัด\nปิดท้ายด้วย CTA ชัดเจน 1 อย่าง ใช้ช่องทางสั่งซื้อของร้าน\nขอ 3 แบบ"]];
  }else{const N=x.n,dt=fmt(x.d)+" "+be(x.d);title=N;
   head='<p class="meta" style="margin-top:6px">วันโปรโมชั่น '+dt+' · เริ่มโพสต์ '+fmt(x.s)+' · '+evStatus(x).t+'</p><p class="meta">ช่วงนี้ลูกค้ามัก: '+esc(INS[x.n]||x.i)+'</p>'+
   '<div class="row-btn"><button class="b2'+(pick[x.id]?" on":"")+'" data-k="'+x.id+'">'+(pick[x.id]?"★ อยู่ในวันโปรของฉัน":"☆ เพิ่มในวันโปรของฉัน")+'</button>'+
   '<button class="b2'+(done[x.id]?" on":"")+'" data-d="'+x.id+'">'+(done[x.id]?"✓ เตรียมเสร็จ":"เตรียมเสร็จ")+'</button>'+remA(x)+'</div>';
   const IN=INS[x.n]||x.i;
   ps=[["คิดโปร",ABOUT+"\n\nช่วง "+N+" ("+dt+") ลูกค้ามัก: "+IN+"\n\nช่วยคิดโปร 3 แบบสำหรับ "+N+RULE+"\n(มุมที่ร้านหมวดนี้มักใช้: "+idea(x)+" ใช้หรือไม่ใช้ก็ได้ ถ้าไม่เข้ากับสินค้าให้คิดใหม่)"+ASK],
-  ["แผนโพสต์ 7 วันก่อนวันโปรโมชั่น",ABOUT+"\n\nอีก 7 วันจะถึง "+N+" ("+dt+")\nช่วงนี้ลูกค้ามัก: "+IN+"\nช่วยวางแผนโพสต์วันละ 1 โพสต์ ให้ลูกค้าค่อยๆ อยากซื้อ จนซื้อในวันโปร\nแต่ละวันบอก: ไอเดียรูปหรือวิดีโอ + แคปชันสั้นๆ ที่ใช้สินค้าของร้านจริง"],
-  ["แคปชันขายของ",ABOUT+"\n\nเขียนแคปชันขายสำหรับ "+N+"\nช่วงนี้ลูกค้ามัก: "+IN+(shop.hero?"\nเน้นสินค้า: "+shop.hero:"")+"\nน้ำเสียงเป็นกันเอง ไม่เกิน 5 บรรทัด มีราคา + วิธีสั่ง + วันปิดรับออเดอร์\nขอ 3 แบบ"]]}
+  ["ไอเดียโพสต์ช่วง 7 วันก่อนวันโปร",ABOUT+"\n\nอีก 7 วันจะถึง "+N+" ("+dt+")\nช่วงนี้ลูกค้ามัก: "+IN+"\nโปรโมชั่นที่เลือก: [ใส่รายละเอียดโปรโมชั่น]\n\nช่วยคิดไอเดียโพสต์ 6 ไอเดีย สำหรับช่วง 7 วันก่อนวันโปร ให้ร้านเลือกไปใช้ได้ ไม่ต้องโพสต์ทุกวัน\nแต่ละไอเดียบอก:\n1. เหมาะโพสต์ช่วงไหน (ต้นสัปดาห์ / กลางสัปดาห์ / 1–2 วันก่อนวันโปร)\n2. เป้าหมาย (ให้สนใจ / ให้อยากได้ / ให้สั่ง)\n3. ไอเดียรูปหรือวิดีโอ ที่ใช้สินค้าของร้านจริง\n4. แคปชันพร้อมโพสต์ ที่พูดถึงโปรนี้\n5. CTA 1 อย่างที่ชัดเจน บอกลูกค้าตรงๆ ว่าให้ทำอะไร เช่น กด Save / คอมเมนต์คำว่า... / ทักแชทพิมพ์คำว่า... / กดลิงก์สั่ง ใช้ช่องทางสั่งซื้อของร้านจริง\n\nไอเดียช่วงใกล้วันโปรให้มีราคา + วิธีสั่ง + วันปิดรับออเดอร์\nปิดท้าย: ถ้ามีเวลาโพสต์แค่ 2–3 โพสต์ ควรเลือกไอเดียไหน เพราะอะไร"],
+  ["ข้อความทักลูกค้าเก่า",ABOUT+"\n\nช่วยเขียนข้อความสั้นๆ ทักลูกค้าเก่าทางแชท (LINE / Messenger / IG) แจ้งโปร "+N+" ("+dt+")\nโปรโมชั่นที่เลือก: [ใส่รายละเอียดโปรโมชั่น]\nอ่านแล้วเหมือนเพื่อนบอกข่าวดี ไม่รู้สึกว่าโดนขายของ ไม่เกิน 3 บรรทัด\nปิดท้ายด้วย CTA ชัดเจน 1 อย่าง ใช้ช่องทางสั่งซื้อของร้าน (เช่น ตอบกลับคำว่า... / กดลิงก์สั่ง)\nขอ 3 แบบ: ส่งก่อนวันโปร 2–3 วัน / ส่งวันโปร / ส่งเตือนก่อนโปรหมด"]]}
  $("sh").textContent=title;
  $("sbody").dataset.id=id;
- $("sbody").innerHTML=head+'<p class="hint">'+((shop.prod&&shop.price&&shop.cust&&shop.cat)?"ใส่ข้อมูลร้านและหมวดสินค้าให้แล้ว กดก๊อป แล้ววางในแอป AI ที่ใช้ประจำได้เลย":"ยังมีช่อง [ ] อยู่ กรอกข้อมูลร้านในแท็บ \"ร้านของฉัน\" แล้ว prompt จะเติมให้เอง")+'</p>'+
- ps.map((q,i)=>'<div class="pr"><h4>'+(i+1)+". "+q[0]+'</h4><p id="pt'+i+'">'+esc(q[1])+'</p><button class="b1" data-c="'+i+'">ก๊อป prompt นี้</button></div>').join("");
+ $("sbody").innerHTML=head+'<p class="hint">'+((shop.prod&&shop.price&&shop.cust&&shop.cat)?"ใส่ข้อมูลร้านและหมวดสินค้าให้แล้ว กดก๊อป แล้ววางในแอป AI ที่ใช้ประจำได้เลย":"ยังมีช่อง [ ] อยู่ กรอกข้อมูลร้านในแท็บ \"ร้านของฉัน\" แล้ว prompt จะเติมให้เอง")+(x.t==="ev"?"<br>💡 ใช้ข้อ 1 คิดโปรก่อน เลือกโปรที่ชอบ แล้วเอามาเติมในช่อง [ใส่รายละเอียดโปรโมชั่น] ของข้อ 2 และ 3":"")+'</p>'+
+ ps.map((q,i)=>'<div class="pr"><h4>'+(i+1)+". "+q[0]+'</h4><p id="pt'+i+'">'+esc(q[1]).replace(/\[[^\]\n]+\]/g,'<mark>$&</mark>')+'</p><button class="b1" data-c="'+i+'">ก๊อป prompt นี้</button></div>').join("");
  $("sheet").classList.add("open");$("close").focus();
 }
 const closeP=()=>$("sheet").classList.remove("open");
